@@ -7,28 +7,30 @@
   <meta name="description" content="Construction project management and consulting in Ulaanbaatar. The team behind the award-winning Jardin Residence and the Musun Urguu sports hall.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@400..700,0..100&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add("js");
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C2228'/%3E%3Crect y='26' width='32' height='6' fill='%23F06A2B'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315191E'/%3E%3Crect x='7' y='22' width='18' height='3' rx='1.5' fill='%23E8611A'/%3E%3Ctext x='16' y='19' font-family='Arial' font-weight='800' font-size='12' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="SD Engineering &amp; Construction LLC">
-        <span class="brand-sd" aria-hidden="true">SD</span>
-        <span class="brand-text" aria-hidden="true">Engineering &amp;<br>Construction</span>
+        <span class="brand-mark" aria-hidden="true">SD</span>
+        <span class="brand-text" aria-hidden="true">Engineering &amp; Construction</span>
       </a>
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#partners" data-i18n="nav.partners">Partners</a>
         <a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact us</a>
       </nav>
 
@@ -42,15 +44,29 @@
     </div>
   </header>
 
+  <!-- Side navigation: one dot per section; the label shows on hover or keyboard focus -->
+  <nav class="dots" aria-label="Page sections" data-i18n-aria="dots">
+    <ul>
+      <li><a href="#top"><span class="dot-label" data-i18n="nav.home">Home</span></a></li>
+      <li><a href="#about"><span class="dot-label" data-i18n="nav.about">About</span></a></li>
+      <li><a href="#services"><span class="dot-label" data-i18n="nav.services">Services</span></a></li>
+      <li><a href="#projects"><span class="dot-label" data-i18n="nav.projects">Projects</span></a></li>
+      <li><a href="#partners"><span class="dot-label" data-i18n="nav.partners">Partners</span></a></li>
+      <li><a href="#contact"><span class="dot-label" data-i18n="nav.contactShort">Contact</span></a></li>
+    </ul>
+  </nav>
+
   <main id="main">
-    <!-- Hero: headline, then the image opens up to full screen as you scroll -->
+    <!-- Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy wrap">
+      <div class="wrap hero-head">
         <h1 id="hero-title" data-i18n="hero.title">We manage construction projects from first plan to handover.</h1>
-        <p class="lede" data-i18n="hero.lede">SD Engineering &amp; Construction provides construction project management and consulting in Mongolia. Our team built the award-winning Jardin Residence and the 2,600-seat Musun Urguu sports hall.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#contact" data-i18n="hero.cta">Discuss your project</a>
-          <a class="btn btn-line" href="#projects" data-i18n="hero.cta2">See our projects</a>
+        <div class="hero-aside">
+          <p class="lede" data-i18n="hero.lede">SD Engineering &amp; Construction provides construction project management and consulting in Mongolia. Our team built the award-winning Jardin Residence and the 2,600-seat Musun Urguu sports hall.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#projects" data-i18n="hero.cta2">See our projects</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta">Discuss your project</a>
+          </div>
         </div>
       </div>
 
@@ -60,19 +76,34 @@
             <img src="images/musun-urguu.jpg" width="1070" height="630"
                  alt="Rendering of the Musun Urguu sports hall: a silver hall with an external stair tower beside a red entrance block"
                  data-i18n-alt="p1.alt" fetchpriority="high">
-            <figcaption class="stage-caption">
-              <span class="stage-title" data-i18n="p1.name">Musun Urguu sports hall</span>
-              <span data-i18n="stage.sub">2,600 seats, built to Olympic standards for Steppe Arena LLC</span>
+            <figcaption class="stage-chips">
+              <span class="chip chip-glass">
+                <strong data-i18n="p1.name">Musun Urguu sports hall</strong>
+                <span data-i18n="stage.sub">2,600 seats, built to Olympic standards</span>
+              </span>
+              <span class="chip chip-glass chip-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-3.5 2.5L7 22l5-2 5 2-1.5-4.5"/></svg>
+                <span>International Property Awards 2020&ndash;2021</span>
+              </span>
             </figcaption>
           </figure>
         </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats">
+          <div class="stat reveal"><dt><span class="num">2016</span></dt><dd data-i18n="stat1">Founded, as part of Shunkhlai Holding</dd></div>
+          <div class="stat reveal"><dt><span class="num">2011</span></dt><dd data-i18n="stat2">On the Mongolian National Construction Association board since</dd></div>
+          <div class="stat reveal"><dt><span class="num">2,600</span></dt><dd data-i18n="stat3">Seats in the Olympic-standard Musun Urguu hall</dd></div>
+          <div class="stat reveal"><dt><span class="num">4</span></dt><dd data-i18n="stat4">International Property Awards citations</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- About -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <h2 id="about-title" class="eyebrow-title" data-i18n="about.title">About us</h2>
+        <h2 id="about-title" class="kicker" data-i18n="about.title">About us</h2>
         <p class="statement" id="statement" data-i18n="about.statement">Since 2016 we have managed construction projects for owners and investors in Mongolia, and we help write the policies the industry builds by.</p>
 
         <div class="about-grid">
@@ -84,38 +115,50 @@
                 <p data-i18n="about.p3">Our track record includes the Jardin Residence, winner of International Property Awards Asia-Pacific Best Apartment, and the Musun Urguu sports hall for Steppe Arena LLC, recognised in the 2020&ndash;2021 International Property Awards.</p>
               </div>
             </div>
-            <button class="more-btn" type="button" aria-expanded="false" aria-controls="about-more">Read more</button>
+            <button class="link-btn more-btn" type="button" aria-expanded="false" aria-controls="about-more">Read more</button>
           </div>
-          <dl class="facts reveal">
-            <div class="fact"><dt data-i18n="f1.k">Founded</dt><dd>2016</dd></div>
-            <div class="fact"><dt data-i18n="f2.k">Mongolian National Construction Association</dt><dd data-i18n="f2.v">Board member since 2011</dd></div>
-            <div class="fact"><dt data-i18n="f3.k">Ministry of Construction and Urban Development</dt><dd data-i18n="f3.v">Member of the policy working group</dd></div>
-            <div class="fact"><dt data-i18n="f4.k">Group</dt><dd data-i18n="f4.v">Part of Shunkhlai Holding</dd></div>
-          </dl>
+
+          <ul class="roles reveal">
+            <li>
+              <span class="role-k" data-i18n="f2.k">Mongolian National Construction Association</span>
+              <span class="role-v" data-i18n="f2.v">Board member since 2011</span>
+            </li>
+            <li>
+              <span class="role-k" data-i18n="f3.k">Ministry of Construction and Urban Development</span>
+              <span class="role-v" data-i18n="f3.v">Member of the policy working group</span>
+            </li>
+            <li>
+              <span class="role-k" data-i18n="f4.k">Group</span>
+              <span class="role-v" data-i18n="f4.v">Part of Shunkhlai Holding</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- Services -->
-    <section class="section section-mist" id="services" aria-labelledby="services-title">
+    <section class="section section-tint" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head reveal">
           <h2 id="services-title" data-i18n="svc.title">What we do</h2>
           <p data-i18n="svc.intro">We work for building owners and investors, from the first feasibility question to the day the keys are handed over.</p>
         </div>
         <div class="services">
-          <div class="service reveal">
+          <article class="service reveal">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="21" rx="3"/><path d="M5 12h22M11 4v4M21 4v4M10 17h5M10 21h9"/></svg>
             <h3 data-i18n="s1.t">Construction project management</h3>
             <p data-i18n="s1.d">We run the project on the owner&rsquo;s behalf: schedule, budget, contractors and quality, from design to handover.</p>
-          </div>
-          <div class="service reveal">
+          </article>
+          <article class="service reveal">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="m20.5 11.5-3 6-6 3 3-6z"/></svg>
             <h3 data-i18n="s2.t">Consulting</h3>
             <p data-i18n="s2.d">Independent advice before and during construction: feasibility, design review, procurement and regulatory requirements.</p>
-          </div>
-          <div class="service reveal">
+          </article>
+          <article class="service reveal">
+            <svg class="service-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V13l11-8 11 8v14z"/><path d="M12 27v-8h8v8"/></svg>
             <h3 data-i18n="s3.t">An owner&rsquo;s point of view</h3>
             <p data-i18n="s3.d">We have funded and built a development ourselves, so we advise with an owner&rsquo;s view of cost, time and risk.</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -128,100 +171,157 @@
           <p data-i18n="prj.intro">Two of the buildings our team has delivered, both recognised by the International Property Awards.</p>
         </div>
 
-        <article class="project">
-          <div class="project-frame reveal">
-            <img class="project-img" src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy"
-                 alt="Gated entrance to Jardin Residence at dusk, with apartment buildings behind"
-                 data-i18n-alt="p2.alt">
-          </div>
-          <div class="project-body reveal">
-            <div class="project-intro">
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy"
+                   alt="Gated entrance to Jardin Residence at dusk, with apartment buildings behind" data-i18n-alt="p2.alt">
+              <span class="chip chip-glass card-tag" data-i18n="tag.res">Residential</span>
+            </div>
+            <div class="card-body">
+              <p class="card-meta">2015&ndash;2016</p>
               <h3>Jardin Residence</h3>
-              <p data-i18n="p2.desc">A luxury residential development that our team fully funded and built in 2015&ndash;2016.</p>
-              <button class="more-btn" type="button" aria-expanded="false" aria-controls="jardin-more">Read more</button>
+              <p class="card-desc" data-i18n="p2.short">Luxury residential development, funded and built by our team.</p>
+              <p class="card-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-3.5 2.5L7 22l5-2 5 2-1.5-4.5"/></svg>
+                <span data-i18n="p2.awardLine">3 International Property Awards citations</span>
+              </p>
+              <button class="btn btn-line card-btn" type="button" data-dialog="dlg-jardin" data-i18n="more">Read more</button>
             </div>
-            <div class="more" id="jardin-more">
-              <div class="more-inner">
-                <dl class="project-facts">
-                  <div><dt data-i18n="lbl.type">Type</dt><dd data-i18n="p2.type">Luxury residential</dd></div>
-                  <div><dt data-i18n="lbl.built">Built</dt><dd>2015&ndash;2016</dd></div>
-                  <div><dt data-i18n="lbl.role">Our role</dt><dd data-i18n="p2.role">Funded and built</dd></div>
-                </dl>
-                <h4 data-i18n="lbl.awards">Awards</h4>
-                <ul class="awards">
-                  <li>International Property Awards Asia-Pacific: Best Apartment</li>
-                  <li>5 Star Best Apartment, Mongolia</li>
-                  <li>Highly Recommended Residential Development, Mongolia</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project">
-          <div class="project-frame reveal">
-            <img class="project-img" src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy"
-                 alt="Rendering of the Musun Urguu sports hall: a silver hall with an external stair tower beside a red entrance block"
-                 data-i18n-alt="p1.alt">
-          </div>
-          <div class="project-body reveal">
-            <div class="project-intro">
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy"
+                   alt="Rendering of the Musun Urguu sports hall: a silver hall with an external stair tower beside a red entrance block" data-i18n-alt="p1.alt">
+              <span class="chip chip-glass card-tag" data-i18n="tag.sport">Sports</span>
+            </div>
+            <div class="card-body">
+              <p class="card-meta" data-i18n="p1.meta">Client: Steppe Arena LLC</p>
               <h3 data-i18n="p1.name">Musun Urguu sports hall</h3>
-              <p data-i18n="p1.desc">A 2,600-seat sports hall built to Olympic standards for our client, Steppe Arena LLC.</p>
-              <button class="more-btn" type="button" aria-expanded="false" aria-controls="musun-more">Read more</button>
+              <p class="card-desc" data-i18n="p1.short">Olympic-standard sports hall with 2,600 seats.</p>
+              <p class="card-award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-3.5 2.5L7 22l5-2 5 2-1.5-4.5"/></svg>
+                <span>International Property Awards 2020&ndash;2021</span>
+              </p>
+              <button class="btn btn-line card-btn" type="button" data-dialog="dlg-musun" data-i18n="more">Read more</button>
             </div>
-            <div class="more" id="musun-more">
-              <div class="more-inner">
-                <dl class="project-facts">
-                  <div><dt data-i18n="lbl.client">Client</dt><dd data-i18n="p1.client">Steppe Arena LLC</dd></div>
-                  <div><dt data-i18n="lbl.capacity">Capacity</dt><dd data-i18n="p1.capacity">2,600 seats</dd></div>
-                  <div><dt data-i18n="lbl.standard">Standard</dt><dd data-i18n="p1.standard">Olympic</dd></div>
-                </dl>
-                <h4 data-i18n="lbl.awards">Awards</h4>
-                <ul class="awards">
-                  <li>International Property Awards 2020&ndash;2021</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
+
+        <div class="recognition reveal" aria-labelledby="rec-title">
+          <h3 id="rec-title" data-i18n="rec.title">Recognition</h3>
+          <ul class="awards-row">
+            <li><span class="aw-name">Best Apartment</span><span class="aw-src">International Property Awards Asia-Pacific</span><span class="aw-prj">Jardin Residence</span></li>
+            <li><span class="aw-name">5 Star Best Apartment</span><span class="aw-src">Mongolia</span><span class="aw-prj">Jardin Residence</span></li>
+            <li><span class="aw-name">Highly Recommended Residential Development</span><span class="aw-src">Mongolia</span><span class="aw-prj">Jardin Residence</span></li>
+            <li><span class="aw-name">International Property Awards</span><span class="aw-src">2020&ndash;2021</span><span class="aw-prj" data-i18n="p1.name">Musun Urguu sports hall</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="section section-tint" id="partners" aria-labelledby="partners-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="partners-title" data-i18n="ptn.title">Partners</h2>
+          <p data-i18n="ptn.intro">Companies we work with and alongside.</p>
+        </div>
+        <!-- To use real logos, replace each <span class="logo-word"> with <img src="images/partners/name.svg" alt="Name"> -->
+        <ul class="logos reveal">
+          <li class="logo"><span class="logo-word">Shunkhlai <small>Holding</small></span></li>
+          <li class="logo"><span class="logo-word logo-tight">APU</span></li>
+          <li class="logo"><span class="logo-word logo-tight">GSD</span></li>
+          <li class="logo"><span class="logo-word">Steppe <small>Arena</small></span></li>
+        </ul>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section section-ink" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title" class="reveal" data-i18n="c.title">Planning a building project?</h2>
-        <p class="contact-lede reveal" data-i18n="c.lede">Call or email us and we&rsquo;ll arrange a meeting to go through it.</p>
-        <div class="contact-grid reveal">
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="c.phone">Phone</span>
-            <a class="contact-value" href="tel:+97670072020">+976 7007 2020</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="c.email">Email</span>
-            <a class="contact-value" href="mailto:office@sdec.mn">office@sdec.mn</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="c.office">Office</span>
-            <address class="contact-address" data-i18n="c.address">Khan-Uul Tower, office 601, 20th khoroo, Khan-Uul district, Ulaanbaatar, Mongolia</address>
-            <a class="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Khan-Uul+Tower+Ulaanbaatar" target="_blank" rel="noopener" data-i18n="c.map">Open in Google Maps</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label">Facebook</span>
-            <a class="contact-link" href="https://www.facebook.com/sdecmn/" target="_blank" rel="noopener">facebook.com/sdecmn</a>
-          </div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div class="contact-head reveal">
+          <h2 id="contact-title" data-i18n="c.title">Let&rsquo;s talk about your project.</h2>
+          <p data-i18n="c.lede">Call or email us and we&rsquo;ll arrange a meeting to go through it.</p>
         </div>
+        <ul class="contact-list reveal">
+          <li>
+            <span class="c-label" data-i18n="c.phone">Phone</span>
+            <a class="c-value" href="tel:+97670072020">+976 7007 2020</a>
+          </li>
+          <li>
+            <span class="c-label" data-i18n="c.email">Email</span>
+            <a class="c-value" href="mailto:office@sdec.mn">office@sdec.mn</a>
+          </li>
+          <li>
+            <span class="c-label" data-i18n="c.office">Office</span>
+            <address class="c-address" data-i18n="c.address">Khan-Uul Tower, office 601, 20th khoroo, Khan-Uul district, Ulaanbaatar, Mongolia</address>
+            <span class="c-links">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Khan-Uul+Tower+Ulaanbaatar" target="_blank" rel="noopener" data-i18n="c.map">Open in Google Maps</a>
+              <a href="https://www.facebook.com/sdecmn/" target="_blank" rel="noopener">Facebook</a>
+            </span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.name">SD Engineering &amp; Construction LLC</span></p>
-      <p><span data-i18n="footer.group">Part of</span> <a href="https://www.sg.mn/en/" target="_blank" rel="noopener" data-i18n="footer.sg">Shunkhlai Holding</a></p>
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.name">SD Engineering &amp; Construction LLC</span>. <span data-i18n="footer.group">Part of</span> <a href="https://www.sg.mn/en/" target="_blank" rel="noopener" data-i18n="footer.sg">Shunkhlai Holding</a>.</p>
+      <a class="to-top" href="#top" data-i18n="top">Back to top</a>
     </div>
   </footer>
+
+  <!-- Project details (opened by each card's Read more button) -->
+  <dialog class="project-dialog" id="dlg-jardin" aria-labelledby="dlg-jardin-title">
+    <div class="dlg-inner">
+      <button class="dlg-close" type="button" data-close aria-label="Close" data-i18n-aria="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img class="dlg-img" src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="" >
+      <div class="dlg-body">
+        <span class="chip" data-i18n="tag.res">Residential</span>
+        <h3 id="dlg-jardin-title">Jardin Residence</h3>
+        <p data-i18n="p2.long">A luxury residential development that our team fully funded and built between 2015 and 2016. It received three citations from the International Property Awards, including Asia-Pacific Best Apartment.</p>
+        <dl class="dlg-facts">
+          <div><dt data-i18n="lbl.type">Type</dt><dd data-i18n="p2.type">Luxury residential</dd></div>
+          <div><dt data-i18n="lbl.built">Built</dt><dd>2015&ndash;2016</dd></div>
+          <div><dt data-i18n="lbl.role">Our role</dt><dd data-i18n="p2.role">Funded and built</dd></div>
+        </dl>
+        <h4 data-i18n="lbl.awards">Awards</h4>
+        <ul class="dlg-awards">
+          <li>International Property Awards Asia-Pacific: Best Apartment</li>
+          <li>5 Star Best Apartment, Mongolia</li>
+          <li>Highly Recommended Residential Development, Mongolia</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="dlg-musun" aria-labelledby="dlg-musun-title">
+    <div class="dlg-inner">
+      <button class="dlg-close" type="button" data-close aria-label="Close" data-i18n-aria="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img class="dlg-img" src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="">
+      <div class="dlg-body">
+        <span class="chip" data-i18n="tag.sport">Sports</span>
+        <h3 id="dlg-musun-title" data-i18n="p1.name">Musun Urguu sports hall</h3>
+        <p data-i18n="p1.long">A 2,600-seat sports hall built to Olympic standards for our client, Steppe Arena LLC. The project was recognised in the 2020&ndash;2021 International Property Awards.</p>
+        <dl class="dlg-facts">
+          <div><dt data-i18n="lbl.client">Client</dt><dd data-i18n="p1.client">Steppe Arena LLC</dd></div>
+          <div><dt data-i18n="lbl.capacity">Capacity</dt><dd data-i18n="p1.capacity">2,600 seats</dd></div>
+          <div><dt data-i18n="lbl.standard">Standard</dt><dd data-i18n="p1.standard">Olympic</dd></div>
+        </dl>
+        <h4 data-i18n="lbl.awards">Awards</h4>
+        <ul class="dlg-awards">
+          <li>International Property Awards 2020&ndash;2021</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

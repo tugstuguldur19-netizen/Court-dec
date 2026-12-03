@@ -22,16 +22,21 @@ English text is in `index.html`. Mongolian text is in the `MN` object at the top
 
 ## How the page behaves
 
-- **One page, scroll navigation.** Menu links jump smoothly to their section on the same page (About, Services, Projects, Contact), and the link for the section on screen is highlighted. Links like `index.html#projects` open straight at that section.
-- **Scroll effects.** Three effects run while scrolling:
-  - The hero image opens from a rounded card to full screen, then its caption fades in.
-  - The large About statement lights up word by word.
-  - Project photos ease in with a slight zoom, and sections rise into place.
-  All of this is skipped for visitors who turn on reduced motion in their system settings.
-- **Read more.** About and each project have a Read more button that opens extra detail in place (project facts and awards). Without JavaScript everything is shown open.
+- **Header menu.** About, Services, Projects, Partners and Contact scroll smoothly to their section on the same page. The link for the section on screen is underlined, and a thin orange progress line runs along the top.
+- **Side navigation.** A column of dots on the right edge (desktop only) marks each section. The current one stretches into an orange pill, hovering a dot shows its name, and clicking it scrolls there.
+- **Hero.** The Musun Urguu image opens from a rounded card to full width as you scroll, with frosted labels for the project and its award, followed by a row of key figures.
+- **About.** The large statement lights up word by word as you scroll. Read more opens the rest of the text in place.
+- **Projects.** Two cards. Read more on a card opens a window with the full description, facts and awards; Esc, the close button or a click outside closes it. A Recognition row lists all four award citations.
+- **Partners.** Logo tiles for Shunkhlai Holding, APU, GSD and Steppe Arena. They show the company names as text for now; see below to swap in real logos.
+- **Contact.** Phone, email, office address with a Google Maps link, and Facebook. There is no enquiry form.
+- Visitors who turn on reduced motion get a still page with all content in place.
+
+## Partner logos
+
+Put each logo in `images/partners/` (SVG or PNG on a transparent background works best) and, in `index.html`, replace the matching `<span class="logo-word">…</span>` with `<img src="images/partners/apu.svg" alt="APU">`. Logos show in grey and turn to full colour on hover. Confirm with SD which companies should be listed before publishing: APU and GSD were added at the client's request and do not appear in the public sources.
 
 ## Design
 
-- Colours: steel charcoal `#1C2228` with Shunkhlai group orange (`#F06A2B` for marks, `#C2410C` for buttons so white text stays readable). All tokens are at the top of `styles.css`.
-- Type: Unbounded (headings) and Golos Text (body), both from Google Fonts and both covering Mongolian Cyrillic (Ө, Ү).
+- Colours: light porcelain `#F5F6F7` and white surfaces, graphite ink `#15191E`, and Shunkhlai orange `#E8611A` for accents (`#B4470F` when orange is used for text, so it stays readable). All tokens are at the top of `styles.css`.
+- Type: Geologica (headings) and Inter (body), both from Google Fonts and both covering Mongolian Cyrillic (Ө, Ү).
 - Responsive from 375px up, visible keyboard focus, 44px+ touch targets, and reduced-motion support (the hero image's fade-in is skipped).
