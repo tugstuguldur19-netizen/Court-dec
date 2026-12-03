@@ -20,6 +20,16 @@ Everything on the page is taken from two public sources:
 
 English text is in `index.html`. Mongolian text is in the `MN` object at the top of `script.js`, keyed by each element's `data-i18n` attribute. The page opens in Mongolian when the visitor's browser language is Mongolian, remembers their last choice, and supports direct links with `?lang=mn` or `?lang=en`.
 
+## How the page behaves
+
+- **One page, scroll navigation.** Menu links jump smoothly to their section on the same page (About, Services, Projects, Contact), and the link for the section on screen is highlighted. Links like `index.html#projects` open straight at that section.
+- **Scroll effects.** Three effects run while scrolling:
+  - The hero image opens from a rounded card to full screen, then its caption fades in.
+  - The large About statement lights up word by word.
+  - Project photos ease in with a slight zoom, and sections rise into place.
+  All of this is skipped for visitors who turn on reduced motion in their system settings.
+- **Read more.** About and each project have a Read more button that opens extra detail in place (project facts and awards). Without JavaScript everything is shown open.
+
 ## Design
 
 - Colours: steel charcoal `#1C2228` with Shunkhlai group orange (`#F06A2B` for marks, `#C2410C` for buttons so white text stays readable). All tokens are at the top of `styles.css`.
