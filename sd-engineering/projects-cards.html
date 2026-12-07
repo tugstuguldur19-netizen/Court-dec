@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Card Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <style>
+    :root {
+      --paper: #FFFFFF; --paper-2: #F6F4F3; --ink: #1A1414; --ink-2: #3B3333; --muted: #5E5555;
+      --line: #E7E1E0; --line-strong: #D3CBCA; --red: #E31E24; --red-hover: #C4161C; --red-ink: #B8141A; --red-tint: #FDF1F1;
+      --glass: rgba(255,255,255,.8);
+      --display: "Manrope", "Inter", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+      --r-md: 20px; --r-lg: 28px; --r-pill: 999px;
+      --shadow-md: 0 2px 6px rgba(26,20,20,.04), 0 18px 44px -14px rgba(26,20,20,.14);
+      --ease: cubic-bezier(.22,1,.36,1);
+      --wrap: 77.5rem; --gutter: clamp(1rem, 4vw, 2.5rem);
+      --bar: 3.75rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--bar) + .5rem); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 0; text-wrap: balance; }
+    p, ul, dl, dd, figure { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ---------- review chrome (not part of the site) ---------- */
+    .switcher {
+      position: sticky; top: 0; z-index: 50; height: var(--bar);
+      background: rgba(26,20,20,.92); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .switcher .wrap { height: 100%; display: flex; align-items: center; gap: 1rem; }
+    .switcher strong { font-family: var(--display); font-size: .9rem; white-space: nowrap; }
+    .switcher nav { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+    .switcher a {
+      display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: 0 .85rem; border-radius: var(--r-pill);
+      font-size: .82rem; font-weight: 600; text-decoration: none; color: rgba(255,255,255,.75); white-space: nowrap;
+    }
+    .switcher a b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.14); font-size: .72rem; }
+    .switcher a:hover, .switcher a[aria-current="true"] { color: #fff; background: rgba(255,255,255,.1); }
+    .switcher a[aria-current="true"] b { background: var(--red); }
+    @media (max-width: 720px) { .switcher strong { display: none; } .switcher a span { display: none; } .switcher nav { margin: 0 auto; } }
+
+    .intro { padding: clamp(3rem, 7vw, 5rem) 0 2rem; }
+    .intro h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+    .intro p { color: var(--muted); margin-top: .9rem; max-width: 44rem; }
+
+    .label {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem;
+      padding: 1rem 0; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px dashed var(--line-strong);
+    }
+    .label .tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; align-self: center; }
+    .label h2 { font-size: 1.25rem; letter-spacing: -.01em; }
+    .label p { color: var(--muted); font-size: .92rem; flex-basis: 100%; }
+    @media (min-width: 900px) { .label p { flex-basis: auto; margin-left: auto; max-width: 30rem; text-align: right; } }
+
+    .variant { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--line); }
+    .variant.tint { background: var(--paper-2); }
+
+    /* ---------- shared site parts ---------- */
+    .eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-ink); }
+    .eyebrow .idx { font-family: var(--display); color: var(--muted); letter-spacing: .06em; }
+    .eyebrow::before { content: ""; width: 1.75rem; height: 2px; background: var(--red); border-radius: 2px; }
+    .h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin-top: 1rem; }
+    .sub { color: var(--muted); font-size: 1.05rem; line-height: 1.65; max-width: 34rem; }
+    .head { display: grid; gap: 1.25rem 3rem; margin-bottom: clamp(2.25rem, 5vw, 3.5rem); }
+    @media (min-width: 900px) { .head { grid-template-columns: 1.2fr 1fr; align-items: end; } .head .sub { justify-self: end; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1.2rem;
+      border-radius: var(--r-pill); font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .btn svg { width: 1.05em; height: 1.05em; transition: transform .3s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-dark { background: var(--ink); color: #fff; } .btn-dark:hover { background: #000; }
+    .btn-red { background: var(--red); color: #fff; } .btn-red:hover { background: var(--red-hover); }
+    .btn-light { background: #fff; color: var(--ink); } .btn-light:hover { background: var(--paper-2); }
+    .btn-ghost { border: 1px solid var(--line-strong); background: var(--paper); } .btn-ghost:hover { border-color: var(--ink); }
+
+    .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: var(--r-pill); font-size: .78rem; font-weight: 600; background: var(--paper-2); }
+    .chip-glass { background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    .award-line { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+    .award-line svg { width: 18px; height: 18px; color: var(--red-ink); flex: none; }
+    .meta { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .facts div { padding: .9rem .9rem .9rem 0; }
+    .facts div + div { padding-left: .9rem; border-left: 1px solid var(--line); }
+    .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .facts dd { margin-top: .25rem; font-weight: 600; font-size: .93rem; line-height: 1.35; }
+    @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+    
+    .h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+    .card-meta { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .lift { transition: box-shadow .35s var(--ease), transform .35s var(--ease), border-color .25s var(--ease); }
+    .lift:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .zoom img { transition: transform 1s var(--ease); }
+    .zoom:hover img { transform: scale(1.05); }
+    .link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .88rem; font-weight: 600; color: var(--ink); }
+    .link svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+    .link:hover { color: var(--red-ink); }
+    .link:hover svg { transform: translateX(3px); }
+    .size { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--red-ink); background: var(--red-tint); padding: .2rem .6rem; border-radius: var(--r-pill); margin-left: .5rem; }
+
+    /* ===== 0 · current (for comparison) ===== */
+    .o-cards { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .o-cards { grid-template-columns: 1fr 1fr; } }
+    .o-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); }
+    .o-media { aspect-ratio: 16/11; overflow: hidden; }
+    .o-media img { width: 100%; height: 100%; object-fit: cover; }
+    .o-body { padding: 1.75rem; display: grid; gap: .7rem; }
+    .o-body h3 { font-size: 1.9rem; }
+    .o-body p { color: var(--muted); }
+
+    /* ===== 1 · Compact 3-column ===== */
+    .g3 { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .g3 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .g3 { grid-template-columns: repeat(3, 1fr); } }
+    .c1 { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); text-align: left; }
+    .c1-media { position: relative; aspect-ratio: 3/2; overflow: hidden; background: #d8d2cf; }
+    .c1-media img { width: 100%; height: 100%; object-fit: cover; }
+    .c1-media .chip { position: absolute; left: .75rem; top: .75rem; font-size: .72rem; padding: .35rem .75rem; }
+    .c1-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.15rem 1.25rem 1rem; flex: 1; }
+    .c1-body h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+    .c1-body p.d { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .c1-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--line); }
+    .c1-foot .award-line { font-size: .78rem; }
+    .c1-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.5rem; border-radius: var(--r-md); background: var(--ink); color: #fff; text-decoration: none; min-height: 14rem; }
+    .c1-cta .num { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -.04em; }
+    .c1-cta .num em { font-style: normal; color: var(--red); }
+    .c1-cta p { color: rgba(255,255,255,.85); font-size: .92rem; margin-top: .5rem; }
+    .c1-cta .link { color: #fff; }
+    .c1-cta:hover .link svg { transform: translateX(3px); }
+    @media (min-width: 640px) and (max-width: 999px) { .c1-cta { grid-column: span 2; min-height: 0; } }
+
+
+    /* phones: compact cards turn horizontal */
+    @media (max-width: 639px) {
+      .c1 { flex-direction: row; }
+      .c1-media { width: 112px; flex: none; aspect-ratio: auto; }
+      .c1-media .chip { display: none; }
+      .c1-body { padding: .9rem 1rem; }
+      .c1-body p.d { display: none; }
+      .c1-body h3 { font-size: 1.05rem; }
+      .c1-foot { flex-direction: column; align-items: flex-start; gap: 0; padding-top: .4rem; }
+      .c1-cta { min-height: 0; flex-direction: row; align-items: center; padding: 1.1rem 1.25rem; }
+      .c1-cta .num { font-size: 2rem; }
+      .c1-cta p { font-size: .82rem; }
+      .c1-cta .link span, .c1-cta > .link { white-space: nowrap; }
+    }
+
+    /* ===== 2 · Horizontal ===== */
+    .g2h { display: grid; gap: 1.25rem; }
+    @media (min-width: 1000px) { .g2h { grid-template-columns: 1fr 1fr; } }
+    .c2 { display: grid; grid-template-columns: 42% 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); }
+    .c2-media { position: relative; overflow: hidden; min-height: 13.5rem; background: #d8d2cf; }
+    .c2-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .c2-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.25rem 1.35rem; }
+    .c2-body h3 { font-size: 1.3rem; letter-spacing: -.02em; }
+    .c2-body p.d { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .c2-body .award-line { font-size: .78rem; margin-top: .2rem; }
+    .c2-body .link { margin-top: auto; align-self: flex-start; }
+    @media (max-width: 520px) {
+      .c2 { grid-template-columns: 112px 1fr; }
+      .c2-media { min-height: 0; }
+      .c2-body { padding: 1rem; }
+      .c2-body p.d, .c2-body .award-line { display: none; }
+      .c2-body h3 { font-size: 1.1rem; }
+    }
+
+    /* ===== 3 · Photo overlay ===== */
+    .g2o { display: grid; gap: 1.25rem; }
+    @media (min-width: 760px) { .g2o { grid-template-columns: 1fr 1fr; } }
+    .c3 { position: relative; display: block; width: 100%; aspect-ratio: 16/10; overflow: hidden; border-radius: var(--r-md); color: #fff; text-align: left; background: #2a2222; }
+    .c3 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .c3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,6,.82) 0%, rgba(10,6,6,.25) 50%, rgba(10,6,6,0) 75%); }
+    .c3 .chip { position: absolute; z-index: 1; left: 1rem; top: 1rem; color: var(--ink); font-size: .72rem; }
+    .c3-cap { position: absolute; z-index: 1; inset: auto 0 0; padding: 1.25rem 1.35rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+    .c3-cap .card-meta { color: rgba(255,255,255,.8); display: block; }
+    .c3-cap .t { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 2.2vw, 1.75rem); letter-spacing: -.025em; line-height: 1.15; margin-top: .25rem; }
+    .c3-cap .aw { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; margin-top: .5rem; color: rgba(255,255,255,.9); }
+    .c3-cap .aw svg { width: 15px; height: 15px; }
+    .c3-go { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; transition: background-color .2s var(--ease), color .2s var(--ease), transform .3s var(--ease); }
+    .c3-go svg { width: 18px; height: 18px; }
+    .c3:hover .c3-go { background: var(--red); color: #fff; transform: rotate(-45deg); }
+
+    /* ===== 4 · Side heading + cards ===== */
+    .split { display: grid; gap: 2rem; }
+    @media (min-width: 1000px) { .split { grid-template-columns: 4fr 8fr; gap: 3rem; align-items: stretch; } }
+    .split-head { display: flex; flex-direction: column; gap: 1rem; }
+    .split-head .sub { font-size: 1rem; }
+    .split-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: auto; }
+    .split-stats div { padding: 1rem 0; }
+    .split-stats div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+    .split-stats b { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.04em; line-height: 1; }
+    .split-stats span { display: block; font-size: .82rem; color: var(--muted); margin-top: .35rem; }
+    .split-cards { display: grid; gap: 1.25rem; }
+    @media (min-width: 640px) { .split-cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 999px) { .split-stats { margin-top: .5rem; } }
+/* ---------- dialog ---------- */
+    .dlg { width: min(56rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--r-lg); overflow: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); color: var(--ink); }
+    .dlg::backdrop { background: rgba(20,14,14,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .motion .dlg[open] { animation: dlg-in .45s var(--ease); }
+    @keyframes dlg-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+    .dlg-img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+    .dlg-x { position: absolute; right: 1rem; top: 1rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .dlg-x svg { width: 18px; height: 18px; }
+    .dlg-body { padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+    .dlg-body > .chip { justify-self: start; }
+    .dlg-body h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+    .dlg-body > p { color: var(--ink-2); font-size: 1.05rem; }
+    .dlg-aw li { display: flex; gap: .55rem; color: var(--ink-2); padding: .2rem 0; }
+    .dlg-aw svg { width: 18px; height: 18px; color: var(--red-ink); flex: none; margin-top: .25rem; }
+    .dlg-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } .d-card { transform: none; } }
+    </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1"/></g></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M6 16V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v9"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="switcher"><div class="wrap"><strong>Төслүүд · card options</strong>
+    <nav aria-label="Options"><a href="#v0"><b>0</b><span>Current</span></a><a href="#v1"><b>1</b><span>3-column</span></a><a href="#v2"><b>2</b><span>Horizontal</span></a><a href="#v3"><b>3</b><span>Photo overlay</span></a><a href="#v4"><b>4</b><span>Side heading</span></a></nav>
+  </div></header>
+  <main id="top">
+  <div class="wrap intro">
+    <h1>Smaller project cards: 4 options</h1>
+    <p>Option 0 is the current card, kept here for size comparison. Options 1–4 are more compact versions of the same cards. The red tag after each name shows how tall the cards area (heading + cards) is on a 1440px laptop, compared with the current version. On phones, options 1, 2 and 4 switch to slim horizontal cards.</p>
+  </div>
+
+  <section class="variant" id="v0"><div class="wrap">
+    <div class="label"><span class="tag">0</span><h2>Current cards<span class="size">770px · current</span></h2><p>Large photo on top, text below. Tall: two cards take most of a screen.</p></div>
+    <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+    <div class="o-cards"><article class="o-card"><div class="o-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"></div><div class="o-body"><p class="card-meta">Steppe Arena ХХК</p><h3>Мөсөн өргөө спорт ордон</h3><p>Олимпийн стандартын, 2,600 суудалтай спорт ордон.</p></div></article><article class="o-card"><div class="o-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"></div><div class="o-body"><p class="card-meta">2015–2016</p><h3>Jardin Residence</h3><p>Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн хотхон.</p></div></article></div>
+  </div></section>
+
+  <section class="variant tint" id="v1"><div class="wrap">
+    <div class="label"><span class="tag">1</span><h2>Compact 3-column<span class="size">660px · −14%</span></h2><p>Same card style, each card about 40% smaller. A third dark tile with the awards count fills the row, and a real third project can take its place later.</p></div>
+    <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+    <div class="g3"><article class="c1 lift zoom"><div class="c1-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"><span class="chip chip-glass"><span class="dot"></span>Спорт</span></div><div class="c1-body"><p class="card-meta">Steppe Arena ХХК</p><h3>Мөсөн өргөө спорт ордон</h3><p class="d">Олимпийн стандартын, 2,600 суудалтай спорт ордон.</p><div class="c1-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span><button class="link" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article><article class="c1 lift zoom"><div class="c1-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"><span class="chip chip-glass"><span class="dot"></span>Орон сууц</span></div><div class="c1-body"><p class="card-meta">2015–2016</p><h3>Jardin Residence</h3><p class="d">Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн хотхон.</p><div class="c1-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span><button class="link" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article><a class="c1-cta lift" href="#top"><div><p class="num">4<em>×</em></p><p>International Property Awards-ын шагнал, үнэлгээ хүртсэн хоёр төсөл.</p></div><span class="link">Төслөө ярилцах<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+  </div></section>
+
+  <section class="variant" id="v2"><div class="wrap">
+    <div class="label"><span class="tag">2</span><h2>Horizontal cards<span class="size">420px · −45%</span></h2><p>Photo on the left, text on the right. The shortest option; it reads like a clean list and stacks neatly on phones.</p></div>
+    <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+    <div class="g2h"><article class="c2 lift zoom"><div class="c2-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"></div><div class="c2-body"><p class="card-meta">Спорт · Steppe Arena ХХК</p><h3>Мөсөн өргөө спорт ордон</h3><p class="d">Олимпийн стандартын, 2,600 суудалтай спорт ордон.</p><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span><button class="link" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article><article class="c2 lift zoom"><div class="c2-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"></div><div class="c2-body"><p class="card-meta">Орон сууц · 2015–2016</p><h3>Jardin Residence</h3><p class="d">Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн хотхон.</p><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span><button class="link" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></article></div>
+  </div></section>
+
+  <section class="variant tint" id="v3"><div class="wrap">
+    <div class="label"><span class="tag">3</span><h2>Photo overlay<span class="size">580px · −25%</span></h2><p>Text sits on the photo, so there is no white box below. The whole card is clickable. The most visual of the compact options.</p></div>
+    <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+    <div class="g2o"><button class="c3 zoom" type="button" data-dialog="dlg-musun"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt=""><span class="chip chip-glass"><span class="dot"></span>Спорт</span><span class="c3-cap"><span><span class="card-meta">Steppe Arena ХХК</span><span class="t">Мөсөн өргөө спорт ордон</span><span class="aw"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span></span><span class="c3-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></span></button><button class="c3 zoom" type="button" data-dialog="dlg-jardin"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt=""><span class="chip chip-glass"><span class="dot"></span>Орон сууц</span><span class="c3-cap"><span><span class="card-meta">2015–2016</span><span class="t">Jardin Residence</span><span class="aw"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span></span><span class="c3-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></span></button></div>
+  </div></section>
+
+  <section class="variant" id="v4"><div class="wrap">
+    <div class="label"><span class="tag">4</span><h2>Side heading + cards<span class="size">405px · −47%</span></h2><p>Heading and intro move to a left column, so the section doesn't need a separate title row. Two small cards sit on the right.</p></div>
+    <div class="split">
+      <div class="split-head">
+        <span class="eyebrow"><span class="idx">03</span>Төслүүд</span>
+        <h2 class="h2">Онцлох бүтээн байгуулалтууд</h2>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+        <div class="split-stats"><div><b>4</b><span>IPA шагнал, үнэлгээ</span></div><div><b>2,600</b><span>суудалтай ордон</span></div></div>
+      </div>
+      <div class="split-cards"><article class="c1 lift zoom"><div class="c1-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"><span class="chip chip-glass"><span class="dot"></span>Спорт</span></div><div class="c1-body"><p class="card-meta">Steppe Arena ХХК</p><h3>Мөсөн өргөө спорт ордон</h3><div class="c1-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span><button class="link" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article><article class="c1 lift zoom"><div class="c1-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"><span class="chip chip-glass"><span class="dot"></span>Орон сууц</span></div><div class="c1-body"><p class="card-meta">2015–2016</p><h3>Jardin Residence</h3><div class="c1-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span><button class="link" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div></article></div>
+    </div>
+  </div></section>
+  </main>
+
+  <!-- ===================== Shared dialogs ===================== -->
+  <dialog class="dlg" id="dlg-musun" aria-labelledby="dm-t">
+    <button class="dlg-x" type="button" data-close aria-label="Хаах"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="dlg-img" src="images/musun-urguu.jpg" width="1070" height="630" alt="">
+    <div class="dlg-body">
+      <span class="chip"><span class="dot"></span>Спорт</span>
+      <h2 id="dm-t">Мөсөн өргөө спорт ордон</h2>
+      <p>Захиалагч Steppe Arena ХХК-д зориулан Олимпийн стандартын дагуу барьсан 2,600 суудалтай спорт ордон. 2020–2021 оны International Property Awards-аар шалгарсан.</p>
+      <dl class="facts"><div><dt>Захиалагч</dt><dd>Steppe Arena ХХК</dd></div><div><dt>Багтаамж</dt><dd>2,600 суудал</dd></div><div><dt>Стандарт</dt><dd>Олимпийн</dd></div></dl>
+      <ul class="dlg-aw"><li><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards 2020–2021</li></ul>
+      <div class="dlg-actions"><button class="btn btn-ghost" type="button" data-close>Хаах</button></div>
+    </div>
+  </dialog>
+  <dialog class="dlg" id="dlg-jardin" aria-labelledby="dj-t">
+    <button class="dlg-x" type="button" data-close aria-label="Хаах"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="dlg-img" src="images/jardin-residence.jpg" width="1070" height="708" alt="">
+    <div class="dlg-body">
+      <span class="chip"><span class="dot"></span>Орон сууц</span>
+      <h2 id="dj-t">Jardin Residence</h2>
+      <p>Манай баг 2015–2016 онд бүрэн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон. International Property Awards-аас Asia-Pacific Best Apartment зэрэг гурван шагнал хүртсэн.</p>
+      <dl class="facts"><div><dt>Төрөл</dt><dd>Тансаг орон сууц</dd></div><div><dt>Барьсан он</dt><dd>2015–2016</dd></div><div><dt>Оролцоо</dt><dd>Санхүүжүүлж, барьсан</dd></div></dl>
+      <ul class="dlg-aw">
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards Asia-Pacific: Best Apartment</li>
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>5 Star Best Apartment, Монгол</li>
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>Highly Recommended Residential Development, Монгол</li>
+      </ul>
+      <div class="dlg-actions"><button class="btn btn-ghost" type="button" data-close>Хаах</button></div>
+    </div>
+  </dialog>
+
+  
+  <script>
+  (function () {
+    "use strict";
+    var opener = null;
+    document.querySelectorAll("[data-dialog]").forEach(function (b) {
+      b.addEventListener("click", function () { var d = document.getElementById(b.dataset.dialog); if (d && d.showModal) { opener = b; d.showModal(); } });
+    });
+    document.querySelectorAll("dialog").forEach(function (d) {
+      d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+      d.addEventListener("close", function () { if (opener) opener.focus(); });
+    });
+    var links = document.querySelectorAll(".switcher a"), vs = document.querySelectorAll(".variant"), tick = false;
+    function on() { tick = false; var cur = null; vs.forEach(function (v) { if (v.getBoundingClientRect().top < innerHeight * .4) cur = v.id; });
+      links.forEach(function (a) { if (a.getAttribute("href") === "#" + cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
+    addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(on); } }, { passive: true }); on();
+  })();
+  </script>
+</body>
+</html>
