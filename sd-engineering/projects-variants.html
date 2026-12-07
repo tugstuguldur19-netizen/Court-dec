@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects Section Variants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+  <style>
+    :root {
+      --paper: #FFFFFF; --paper-2: #F6F4F3; --ink: #1A1414; --ink-2: #3B3333; --muted: #5E5555;
+      --line: #E7E1E0; --line-strong: #D3CBCA; --red: #E31E24; --red-hover: #C4161C; --red-ink: #B8141A; --red-tint: #FDF1F1;
+      --glass: rgba(255,255,255,.8);
+      --display: "Manrope", "Inter", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif;
+      --r-md: 20px; --r-lg: 28px; --r-pill: 999px;
+      --shadow-md: 0 2px 6px rgba(26,20,20,.04), 0 18px 44px -14px rgba(26,20,20,.14);
+      --ease: cubic-bezier(.22,1,.36,1);
+      --wrap: 77.5rem; --gutter: clamp(1rem, 4vw, 2.5rem);
+      --bar: 3.75rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--bar) + .5rem); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin: 0; text-wrap: balance; }
+    p, ul, dl, dd, figure { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ---------- review chrome (not part of the site) ---------- */
+    .switcher {
+      position: sticky; top: 0; z-index: 50; height: var(--bar);
+      background: rgba(26,20,20,.92); color: #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .switcher .wrap { height: 100%; display: flex; align-items: center; gap: 1rem; }
+    .switcher strong { font-family: var(--display); font-size: .9rem; white-space: nowrap; }
+    .switcher nav { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+    .switcher a {
+      display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: 0 .85rem; border-radius: var(--r-pill);
+      font-size: .82rem; font-weight: 600; text-decoration: none; color: rgba(255,255,255,.75); white-space: nowrap;
+    }
+    .switcher a b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.14); font-size: .72rem; }
+    .switcher a:hover, .switcher a[aria-current="true"] { color: #fff; background: rgba(255,255,255,.1); }
+    .switcher a[aria-current="true"] b { background: var(--red); }
+    @media (max-width: 720px) { .switcher strong { display: none; } .switcher a span { display: none; } .switcher nav { margin: 0 auto; } }
+
+    .intro { padding: clamp(3rem, 7vw, 5rem) 0 2rem; }
+    .intro h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+    .intro p { color: var(--muted); margin-top: .9rem; max-width: 44rem; }
+
+    .label {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem;
+      padding: 1rem 0; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px dashed var(--line-strong);
+    }
+    .label .tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; align-self: center; }
+    .label h2 { font-size: 1.25rem; letter-spacing: -.01em; }
+    .label p { color: var(--muted); font-size: .92rem; flex-basis: 100%; }
+    @media (min-width: 900px) { .label p { flex-basis: auto; margin-left: auto; max-width: 30rem; text-align: right; } }
+
+    .variant { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--line); }
+    .variant.tint { background: var(--paper-2); }
+
+    /* ---------- shared site parts ---------- */
+    .eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-ink); }
+    .eyebrow .idx { font-family: var(--display); color: var(--muted); letter-spacing: .06em; }
+    .eyebrow::before { content: ""; width: 1.75rem; height: 2px; background: var(--red); border-radius: 2px; }
+    .h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin-top: 1rem; }
+    .sub { color: var(--muted); font-size: 1.05rem; line-height: 1.65; max-width: 34rem; }
+    .head { display: grid; gap: 1.25rem 3rem; margin-bottom: clamp(2.25rem, 5vw, 3.5rem); }
+    @media (min-width: 900px) { .head { grid-template-columns: 1.2fr 1fr; align-items: end; } .head .sub { justify-self: end; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1.2rem;
+      border-radius: var(--r-pill); font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .btn svg { width: 1.05em; height: 1.05em; transition: transform .3s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-dark { background: var(--ink); color: #fff; } .btn-dark:hover { background: #000; }
+    .btn-red { background: var(--red); color: #fff; } .btn-red:hover { background: var(--red-hover); }
+    .btn-light { background: #fff; color: var(--ink); } .btn-light:hover { background: var(--paper-2); }
+    .btn-ghost { border: 1px solid var(--line-strong); background: var(--paper); } .btn-ghost:hover { border-color: var(--ink); }
+
+    .chip { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: var(--r-pill); font-size: .78rem; font-weight: 600; background: var(--paper-2); }
+    .chip-glass { background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    .award-line { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+    .award-line svg { width: 18px; height: 18px; color: var(--red-ink); flex: none; }
+    .meta { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .facts div { padding: .9rem .9rem .9rem 0; }
+    .facts div + div { padding-left: .9rem; border-left: 1px solid var(--line); }
+    .facts dt { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .facts dd { margin-top: .25rem; font-weight: 600; font-size: .93rem; line-height: 1.35; }
+    @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+    /* ================= A · Cards ================= */
+    .a-cards { display: grid; gap: 1.5rem; }
+    @media (min-width: 900px) { .a-cards { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    .a-card { display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); transition: box-shadow .35s var(--ease), transform .35s var(--ease); }
+    .a-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .a-media { position: relative; aspect-ratio: 16/11; overflow: hidden; background: #d8d2cf; }
+    .a-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .a-card:hover .a-media img { transform: scale(1.045); }
+    .a-media .chip { position: absolute; left: 1rem; top: 1rem; }
+    .a-no { position: absolute; right: 1rem; top: 1rem; font-family: var(--display); font-weight: 800; font-size: .85rem; color: #fff; background: rgba(10,8,8,.45); padding: .4rem .7rem; border-radius: var(--r-pill); }
+    .a-body { display: flex; flex-direction: column; gap: .7rem; padding: 1.75rem; flex: 1; }
+    .a-body h3 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); letter-spacing: -.03em; }
+    .a-body > p:not(.meta) { color: var(--muted); }
+    .a-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+    /* ================= B · Editorial rows ================= */
+    .b-row { display: grid; gap: 2rem; align-items: center; }
+    .b-row + .b-row { margin-top: clamp(4rem, 9vw, 7rem); }
+    @media (min-width: 960px) {
+      .b-row { grid-template-columns: 7fr 5fr; gap: 4.5rem; }
+      .b-row.flip { grid-template-columns: 5fr 7fr; }
+      .b-row.flip .b-media { order: 2; }
+    }
+    .b-media { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4/3; background: #d8d2cf; }
+    .b-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .b-row:hover .b-media img { transform: scale(1.03); }
+    .b-text { display: grid; gap: 1.1rem; }
+    .b-num { font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 9vw, 7.5rem); line-height: .85; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); }
+    .b-row:hover .b-num { -webkit-text-stroke-color: var(--red); }
+    .b-text h3 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.035em; }
+    .b-text > p:not(.meta) { color: var(--ink-2); font-size: 1.05rem; }
+    .b-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+
+    /* ================= C · Spotlight + selector ================= */
+    .c-stage { display: grid; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); }
+    @media (min-width: 960px) { .c-stage { grid-template-columns: 7fr 5fr; } }
+    .c-media { position: relative; min-height: 300px; aspect-ratio: 16/11; background: #d8d2cf; overflow: hidden; }
+    @media (min-width: 960px) { .c-media { aspect-ratio: auto; min-height: 520px; } }
+    .c-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
+    .c-media img:not(.on) { opacity: 0; transform: scale(1.06); }
+    .c-media .chip { position: absolute; left: 1rem; bottom: 1rem; z-index: 1; }
+    .c-body { padding: clamp(1.75rem, 3.5vw, 2.75rem); display: flex; flex-direction: column; gap: 1.1rem; }
+    .c-panel { display: grid; gap: 1.1rem; }
+    .c-panel[hidden] { display: none; }
+    .motion .c-panel { animation: c-in .5s var(--ease); }
+    @keyframes c-in { from { opacity: 0; transform: translateY(10px); } }
+    .c-panel h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.03em; }
+    .c-panel > p:not(.meta) { color: var(--muted); }
+    .c-count { font-family: var(--display); font-weight: 800; color: var(--muted); font-size: .9rem; }
+    .c-count b { color: var(--red-ink); }
+    .c-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .c-tab {
+      display: flex; align-items: center; gap: .9rem; padding: .6rem; text-align: left;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px; position: relative; overflow: hidden;
+      transition: border-color .2s var(--ease), box-shadow .3s var(--ease);
+    }
+    .c-tab img { width: 76px; height: 56px; object-fit: cover; border-radius: 10px; flex: none; }
+    .c-tab small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .c-tab strong { display: block; font-family: var(--display); font-size: .98rem; line-height: 1.25; }
+    .c-tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; }
+    .c-tab[aria-selected="true"] { border-color: var(--ink); }
+    .c-tab[aria-selected="true"]::after { transform: scaleX(1); transition: transform .5s var(--ease); }
+    .c-tab:hover { box-shadow: var(--shadow-md); }
+    @media (max-width: 520px) { .c-tab img { width: 56px; height: 44px; } .c-tab strong { font-size: .88rem; } }
+
+    /* ================= D · Stacked scroll ================= */
+    .d-stack { display: grid; gap: 1.5rem; }
+    .d-card {
+      position: sticky; top: calc(var(--bar) + 1.5rem + var(--i) * 1.25rem);
+      height: min(78vh, 720px); min-height: 460px; border-radius: var(--r-lg); overflow: hidden; color: #fff;
+      transform-origin: 50% 0; transform: scale(var(--s, 1)); box-shadow: 0 -10px 40px -20px rgba(0,0,0,.4);
+    }
+    .d-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .d-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,6,.85) 0%, rgba(10,6,6,.35) 45%, rgba(10,6,6,0) 70%); }
+    .d-content { position: absolute; z-index: 1; inset: auto 0 0; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1rem; }
+    @media (min-width: 900px) { .d-content { grid-template-columns: 1fr auto; align-items: end; gap: 2rem; } }
+    .d-content .meta { color: rgba(255,255,255,.78); }
+    .d-content h3 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.04em; margin-top: .4rem; }
+    .d-content p.desc { color: rgba(255,255,255,.88); max-width: 34rem; margin-top: .6rem; font-size: 1.05rem; }
+    .d-side { display: grid; gap: .9rem; justify-items: start; }
+    @media (min-width: 900px) { .d-side { justify-items: end; text-align: right; } }
+    .d-award { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; padding: .5rem .9rem; border-radius: var(--r-pill); background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .d-award svg { width: 16px; height: 16px; }
+    .d-no { position: absolute; z-index: 1; top: clamp(1.25rem, 3vw, 2rem); right: clamp(1.25rem, 3vw, 2rem); font-family: var(--display); font-weight: 800; font-size: .9rem; padding: .4rem .75rem; border-radius: var(--r-pill); background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .d-end { height: 10vh; }
+
+    /* ================= E · Bento ================= */
+    .e-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .e-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .e-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 15rem; } }
+    .e-tile { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--paper); border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; }
+    .e-photo { padding: 0; color: #fff; border: 0; min-height: 22rem; text-align: left; }
+    .e-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .e-photo:hover img { transform: scale(1.05); }
+    .e-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,6,.8), rgba(10,6,6,0) 60%); }
+    .e-photo .e-cap { position: relative; z-index: 1; margin-top: auto; padding: 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; width: 100%; }
+    .e-photo .meta { display: block; color: rgba(255,255,255,.8); }
+    .e-photo .e-title { display: block; font-family: var(--display); font-weight: 800; line-height: 1.1; font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin-top: .35rem; letter-spacing: -.03em; }
+    .e-photo .chip { position: absolute; z-index: 1; left: 1.25rem; top: 1.25rem; color: var(--ink); }
+    .e-go { width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; transition: background-color .2s var(--ease), color .2s var(--ease), transform .3s var(--ease); }
+    .e-go svg { width: 20px; height: 20px; }
+    .e-photo:hover .e-go { background: var(--red); color: #fff; transform: rotate(-45deg); }
+    @media (min-width: 1100px) {
+      .e-big { grid-column: span 2; grid-row: span 2; }
+      .e-wide { grid-column: span 2; }
+      .e-photo { min-height: 0; }
+    }
+    .e-stat .num { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 4.5vw, 3.6rem); letter-spacing: -.045em; line-height: 1; margin-top: auto; }
+    .e-stat .num em { font-style: normal; color: var(--red); }
+    .e-stat p { color: var(--muted); font-size: .92rem; margin-top: .6rem; }
+    .e-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--red-tint); color: var(--red-ink); }
+    .e-icon svg { width: 22px; height: 22px; }
+    .e-cta { background: var(--red); color: #fff; border: 0; text-decoration: none; transition: background-color .2s var(--ease); }
+    .e-cta:hover { background: var(--red-hover); }
+    .e-cta h3 { font-size: 1.5rem; margin-top: auto; }
+    .e-cta p { color: #fff; font-size: .92rem; margin-top: .5rem; }
+    .e-cta .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); display: grid; place-items: center; }
+    .e-cta .arrow svg { width: 20px; height: 20px; }
+
+    /* ================= F · Index list ================= */
+    .f-list { border-top: 1.5px solid var(--ink); }
+    .f-row {
+      display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.25rem; align-items: center; width: 100%; text-align: left;
+      padding: 1.6rem 0; border-bottom: 1px solid var(--line); position: relative;
+    }
+    @media (min-width: 900px) { .f-row { grid-template-columns: 4rem 1.6fr 1fr .8fr 1.4fr 3rem; padding: 2rem 0; } }
+    .f-row::before { content: ""; position: absolute; inset: 0 -1rem; background: var(--paper-2); border-radius: 14px; opacity: 0; transition: opacity .25s var(--ease); z-index: -1; }
+    .f-row:hover::before, .f-row:focus-visible::before { opacity: 1; }
+    .f-no { font-family: var(--display); font-weight: 800; color: var(--red-ink); font-size: .95rem; }
+    .f-name { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 3.2vw, 2.4rem); letter-spacing: -.035em; line-height: 1.1; transition: transform .35s var(--ease); }
+    .f-row:hover .f-name { transform: translateX(8px); }
+    .f-cell { color: var(--muted); font-size: .92rem; }
+    .f-cell.aw { display: inline-flex; gap: .45rem; align-items: center; color: var(--ink-2); font-weight: 600; }
+    .f-cell.aw svg { width: 17px; height: 17px; color: var(--red-ink); flex: none; }
+    .f-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .3s var(--ease); }
+    .f-arrow svg { width: 18px; height: 18px; }
+    .f-row:hover .f-arrow { background: var(--red); border-color: var(--red); color: #fff; transform: rotate(-45deg); }
+    .f-thumb { display: none; }
+    @media (max-width: 899px) {
+      .f-row { grid-template-columns: 84px 1fr auto; }
+      .f-row .f-no, .f-row .f-cell { display: none; }
+      .f-thumb { display: block; width: 84px; height: 64px; object-fit: cover; border-radius: 10px; }
+      .f-sub { display: block; font-size: .82rem; color: var(--muted); margin-top: .35rem; font-family: var(--body); font-weight: 500; letter-spacing: 0; }
+    }
+    @media (min-width: 900px) { .f-sub { display: none; } }
+    .f-preview {
+      position: fixed; left: 0; top: 0; z-index: 40; width: 340px; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; pointer-events: none;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) scale(.9);
+      transition: opacity .25s var(--ease), transform .25s var(--ease);
+    }
+    .f-preview.on { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) scale(1); }
+    .f-preview img { width: 100%; height: 100%; object-fit: cover; }
+    @media (hover: none), (max-width: 899px) { .f-preview { display: none; } }
+
+    /* ---------- dialog ---------- */
+    .dlg { width: min(56rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--r-lg); overflow: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); color: var(--ink); }
+    .dlg::backdrop { background: rgba(20,14,14,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .motion .dlg[open] { animation: dlg-in .45s var(--ease); }
+    @keyframes dlg-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+    .dlg-img { width: 100%; aspect-ratio: 16/8; object-fit: cover; }
+    .dlg-x { position: absolute; right: 1rem; top: 1rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .dlg-x svg { width: 18px; height: 18px; }
+    .dlg-body { padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+    .dlg-body > .chip { justify-self: start; }
+    .dlg-body h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+    .dlg-body > p { color: var(--ink-2); font-size: 1.05rem; }
+    .dlg-aw li { display: flex; gap: .55rem; color: var(--ink-2); padding: .2rem 0; }
+    .dlg-aw svg { width: 18px; height: 18px; color: var(--red-ink); flex: none; margin-top: .25rem; }
+    .dlg-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } .d-card { transform: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1"/></g></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M6 16V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v9"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="switcher">
+    <div class="wrap">
+      <strong>Төслүүд · 6 variants</strong>
+      <nav aria-label="Variants">
+        <a href="#va"><b>A</b><span>Cards</span></a>
+        <a href="#vb"><b>B</b><span>Editorial</span></a>
+        <a href="#vc"><b>C</b><span>Spotlight</span></a>
+        <a href="#vd"><b>D</b><span>Stacked scroll</span></a>
+        <a href="#ve"><b>E</b><span>Bento</span></a>
+        <a href="#vf"><b>F</b><span>Index list</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <div class="wrap intro">
+    <h1>Онцлох бүтээн байгуулалтууд: 6 design options</h1>
+    <p>All six use the same two real projects, the same brand red and the same "Дэлгэрэнгүй" detail pop-up. Hover, click and scroll to try them. Each one also works with 3–6 projects once more are confirmed.</p>
+  </div>
+
+  <!-- ===================== A · CARDS ===================== -->
+  <section class="variant" id="va">
+    <div class="wrap">
+      <div class="label"><span class="tag">A</span><h2>Cards (current)</h2><p>Simple and familiar. Equal weight for every project, and it scales to a 3-column grid.</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+      <div class="a-cards">
+        <article class="a-card">
+          <div class="a-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"><span class="chip chip-glass"><span class="dot"></span>Спорт</span><span class="a-no">01</span></div>
+          <div class="a-body">
+            <p class="meta">Захиалагч: Steppe Arena ХХК</p>
+            <h3>Мөсөн өргөө спорт ордон</h3>
+            <p>Олимпийн стандартын, 2,600 суудалтай спорт ордон.</p>
+            <div class="a-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span><button class="btn btn-dark" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+        <article class="a-card">
+          <div class="a-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"><span class="chip chip-glass"><span class="dot"></span>Орон сууц</span><span class="a-no">02</span></div>
+          <div class="a-body">
+            <p class="meta">2015–2016</p>
+            <h3>Jardin Residence</h3>
+            <p>Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон.</p>
+            <div class="a-foot"><span class="award-line"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span><button class="btn btn-dark" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B · EDITORIAL ===================== -->
+  <section class="variant tint" id="vb">
+    <div class="wrap">
+      <div class="label"><span class="tag">B</span><h2>Editorial rows</h2><p>Magazine feel: large photo and story side by side, alternating. Best when each project deserves real reading time.</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+
+      <article class="b-row">
+        <div class="b-media"><img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал"></div>
+        <div class="b-text">
+          <span class="b-num" aria-hidden="true">01</span>
+          <p class="meta">Спорт · Захиалагч: Steppe Arena ХХК</p>
+          <h3>Мөсөн өргөө спорт ордон</h3>
+          <p>Захиалагч Steppe Arena ХХК-д зориулан Олимпийн стандартын дагуу барьсан 2,600 суудалтай спорт ордон.</p>
+          <dl class="facts"><div><dt>Багтаамж</dt><dd>2,600 суудал</dd></div><div><dt>Стандарт</dt><dd>Олимпийн</dd></div><div><dt>Шагнал</dt><dd>IPA 2020–21</dd></div></dl>
+          <div class="b-actions"><button class="btn btn-red" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </article>
+
+      <article class="b-row flip">
+        <div class="b-media"><img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд"></div>
+        <div class="b-text">
+          <span class="b-num" aria-hidden="true">02</span>
+          <p class="meta">Орон сууц · 2015–2016</p>
+          <h3>Jardin Residence</h3>
+          <p>Манай баг бүрэн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон. Asia-Pacific Best Apartment зэрэг гурван шагнал хүртсэн.</p>
+          <dl class="facts"><div><dt>Төрөл</dt><dd>Тансаг орон сууц</dd></div><div><dt>Оролцоо</dt><dd>Санхүүжүүлж, барьсан</dd></div><div><dt>Шагнал</dt><dd>IPA × 3</dd></div></dl>
+          <div class="b-actions"><button class="btn btn-red" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== C · SPOTLIGHT ===================== -->
+  <section class="variant" id="vc">
+    <div class="wrap">
+      <div class="label"><span class="tag">C</span><h2>Spotlight + selector</h2><p>One big stage, with thumbnails to switch projects. Compact: it takes one screen no matter how many projects there are. (Improved version of the v3 idea.)</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+      <div class="c-stage">
+        <div class="c-media">
+          <img class="on" data-c="0" src="images/musun-urguu.jpg" width="1070" height="630" alt="Мөсөн өргөө спорт ордны зураглал">
+          <img data-c="1" src="images/jardin-residence.jpg" width="1070" height="708" alt="Jardin Residence хотхоны үүд">
+        </div>
+        <div class="c-body">
+          <p class="c-count"><b id="c-cur">01</b> / 02</p>
+          <div class="c-panel" id="c-p0" role="tabpanel" aria-labelledby="c-t0">
+            <p class="meta">Спорт · Steppe Arena ХХК</p>
+            <h3>Мөсөн өргөө спорт ордон</h3>
+            <p>Олимпийн стандартын, 2,600 суудалтай спорт ордон. 2020–2021 оны International Property Awards-аар шалгарсан.</p>
+            <dl class="facts"><div><dt>Багтаамж</dt><dd>2,600</dd></div><div><dt>Стандарт</dt><dd>Олимпийн</dd></div><div><dt>Шагнал</dt><dd>IPA</dd></div></dl>
+            <div><button class="btn btn-red" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div>
+          <div class="c-panel" id="c-p1" role="tabpanel" aria-labelledby="c-t1" hidden>
+            <p class="meta">Орон сууц · 2015–2016</p>
+            <h3>Jardin Residence</h3>
+            <p>Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн хотхон. International Property Awards-ын гурван шагнал хүртсэн.</p>
+            <dl class="facts"><div><dt>Төрөл</dt><dd>Орон сууц</dd></div><div><dt>Оролцоо</dt><dd>Санхүүжүүлж, барьсан</dd></div><div><dt>Шагнал</dt><dd>IPA × 3</dd></div></dl>
+            <div><button class="btn btn-red" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="c-tabs" role="tablist" aria-label="Төслүүд">
+        <button class="c-tab" id="c-t0" role="tab" aria-selected="true" aria-controls="c-p0" type="button"><img src="images/musun-urguu.jpg" alt=""><span><small>01 · Спорт</small><strong>Мөсөн өргөө</strong></span></button>
+        <button class="c-tab" id="c-t1" role="tab" aria-selected="false" aria-controls="c-p1" tabindex="-1" type="button"><img src="images/jardin-residence.jpg" alt=""><span><small>02 · Орон сууц</small><strong>Jardin Residence</strong></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== D · STACKED SCROLL ===================== -->
+  <section class="variant tint" id="vd">
+    <div class="wrap">
+      <div class="label"><span class="tag">D</span><h2>Stacked scroll (most "Apple")</h2><p>Full-screen photo cards that slide up and stack over each other as you scroll. The most dramatic option, and it fits the scroll-effect homepage.</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Доош гүйлгэж төсөл бүрийг үзнэ үү.</p>
+      </div>
+      <div class="d-stack">
+        <article class="d-card" style="--i:0">
+          <img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="Мөсөн өргөө спорт ордны зураглал">
+          <span class="d-no">01 / 02</span>
+          <div class="d-content">
+            <div>
+              <p class="meta">Спорт · Steppe Arena ХХК</p>
+              <h3>Мөсөн өргөө спорт ордон</h3>
+              <p class="desc">Олимпийн стандартын, 2,600 суудалтай спорт ордон.</p>
+            </div>
+            <div class="d-side">
+              <span class="d-award"><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards 2020–2021</span>
+              <button class="btn btn-light" type="button" data-dialog="dlg-musun">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="d-card" style="--i:1">
+          <img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүд">
+          <span class="d-no">02 / 02</span>
+          <div class="d-content">
+            <div>
+              <p class="meta">Орон сууц · 2015–2016</p>
+              <h3>Jardin Residence</h3>
+              <p class="desc">Манай багийн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон.</p>
+            </div>
+            <div class="d-side">
+              <span class="d-award"><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards-ын 3 шагнал</span>
+              <button class="btn btn-light" type="button" data-dialog="dlg-jardin">Дэлгэрэнгүй<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="d-end"></div>
+    </div>
+  </section>
+
+  <!-- ===================== E · BENTO ===================== -->
+  <section class="variant" id="ve">
+    <div class="wrap">
+      <div class="label"><span class="tag">E</span><h2>Bento grid</h2><p>Projects mixed with proof tiles: awards, seats and a call to action. It makes two projects feel like a full portfolio, without inventing anything.</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Манай багийн хэрэгжүүлсэн, International Property Awards-аар шалгарсан хоёр төсөл.</p>
+      </div>
+      <div class="e-grid">
+        <button class="e-tile e-photo e-big" type="button" data-dialog="dlg-musun">
+          <img src="images/musun-urguu.jpg" width="1070" height="630" loading="lazy" alt="">
+          <span class="chip chip-glass"><span class="dot"></span>Спорт</span>
+          <span class="e-cap"><span><span class="meta">Steppe Arena ХХК</span><span class="e-title">Мөсөн өргөө спорт ордон</span></span><span class="e-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></span>
+        </button>
+        <div class="e-tile e-stat">
+          <span class="e-icon" aria-hidden="true"><svg><use href="#i-award"/></svg></span>
+          <p class="num">4</p>
+          <p>International Property Awards-ын шагнал, үнэлгээ</p>
+        </div>
+        <div class="e-tile e-stat">
+          <span class="e-icon" aria-hidden="true"><svg><use href="#i-seat"/></svg></span>
+          <p class="num">2,600</p>
+          <p>суудалтай, Олимпийн стандартын ордон</p>
+        </div>
+        <button class="e-tile e-photo e-wide" type="button" data-dialog="dlg-jardin" style="min-height:15rem">
+          <img src="images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="">
+          <span class="chip chip-glass"><span class="dot"></span>Орон сууц</span>
+          <span class="e-cap"><span><span class="meta">2015–2016</span><span class="e-title">Jardin Residence</span></span><span class="e-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></span>
+        </button>
+        <div class="e-tile e-stat">
+          <span class="e-icon" aria-hidden="true"><svg><use href="#i-award"/></svg></span>
+          <p class="num" style="font-size:1.6rem;letter-spacing:-.02em;line-height:1.2">Best Apartment</p>
+          <p>International Property Awards Asia-Pacific · Jardin Residence</p>
+        </div>
+        <a class="e-tile e-cta e-wide" href="#va">
+          <span class="arrow" aria-hidden="true"><svg><use href="#i-ne"/></svg></span>
+          <h3>Дараагийн төсөл тань байж болно.</h3>
+          <p>Төслийнхөө талаар бидэнтэй ярилцаарай.</p>
+        </a>
+        <div class="e-tile e-stat">
+          <span class="e-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <p class="num">2016</p>
+          <p>оноос Шунхлай Холдингийн гишүүн компани</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== F · INDEX LIST ===================== -->
+  <section class="variant tint" id="vf">
+    <div class="wrap">
+      <div class="label"><span class="tag">F</span><h2>Index list (architect-studio style)</h2><p>Minimal, typographic and very premium. The photo follows your cursor on hover; on phones each row shows a thumbnail. Grows easily to 10+ projects.</p></div>
+      <div class="head">
+        <div><span class="eyebrow"><span class="idx">03</span>Төслүүд</span><h2 class="h2">Онцлох бүтээн байгуулалтууд</h2></div>
+        <p class="sub">Төсөл дээр дарж дэлгэрэнгүйг үзнэ үү.</p>
+      </div>
+      <div class="f-list">
+        <button class="f-row" type="button" data-dialog="dlg-musun" data-img="images/musun-urguu.jpg">
+          <span class="f-no">01</span>
+          <img class="f-thumb" src="images/musun-urguu.jpg" alt="">
+          <span class="f-name">Мөсөн өргөө спорт ордон<span class="f-sub">Спорт · IPA 2020–2021</span></span>
+          <span class="f-cell">Спорт ордон</span>
+          <span class="f-cell">2,600 суудал</span>
+          <span class="f-cell aw"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA 2020–2021</span>
+          <span class="f-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="f-row" type="button" data-dialog="dlg-jardin" data-img="images/jardin-residence.jpg">
+          <span class="f-no">02</span>
+          <img class="f-thumb" src="images/jardin-residence.jpg" alt="">
+          <span class="f-name">Jardin Residence<span class="f-sub">Орон сууц · IPA × 3</span></span>
+          <span class="f-cell">Орон сууц</span>
+          <span class="f-cell">2015–2016</span>
+          <span class="f-cell aw"><svg aria-hidden="true"><use href="#i-award"/></svg>IPA-ын 3 шагнал</span>
+          <span class="f-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+      <div class="f-preview" aria-hidden="true"><img src="images/musun-urguu.jpg" alt=""></div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================== Shared dialogs ===================== -->
+  <dialog class="dlg" id="dlg-musun" aria-labelledby="dm-t">
+    <button class="dlg-x" type="button" data-close aria-label="Хаах"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="dlg-img" src="images/musun-urguu.jpg" width="1070" height="630" alt="">
+    <div class="dlg-body">
+      <span class="chip"><span class="dot"></span>Спорт</span>
+      <h2 id="dm-t">Мөсөн өргөө спорт ордон</h2>
+      <p>Захиалагч Steppe Arena ХХК-д зориулан Олимпийн стандартын дагуу барьсан 2,600 суудалтай спорт ордон. 2020–2021 оны International Property Awards-аар шалгарсан.</p>
+      <dl class="facts"><div><dt>Захиалагч</dt><dd>Steppe Arena ХХК</dd></div><div><dt>Багтаамж</dt><dd>2,600 суудал</dd></div><div><dt>Стандарт</dt><dd>Олимпийн</dd></div></dl>
+      <ul class="dlg-aw"><li><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards 2020–2021</li></ul>
+      <div class="dlg-actions"><button class="btn btn-ghost" type="button" data-close>Хаах</button></div>
+    </div>
+  </dialog>
+  <dialog class="dlg" id="dlg-jardin" aria-labelledby="dj-t">
+    <button class="dlg-x" type="button" data-close aria-label="Хаах"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="dlg-img" src="images/jardin-residence.jpg" width="1070" height="708" alt="">
+    <div class="dlg-body">
+      <span class="chip"><span class="dot"></span>Орон сууц</span>
+      <h2 id="dj-t">Jardin Residence</h2>
+      <p>Манай баг 2015–2016 онд бүрэн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон. International Property Awards-аас Asia-Pacific Best Apartment зэрэг гурван шагнал хүртсэн.</p>
+      <dl class="facts"><div><dt>Төрөл</dt><dd>Тансаг орон сууц</dd></div><div><dt>Барьсан он</dt><dd>2015–2016</dd></div><div><dt>Оролцоо</dt><dd>Санхүүжүүлж, барьсан</dd></div></dl>
+      <ul class="dlg-aw">
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>International Property Awards Asia-Pacific: Best Apartment</li>
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>5 Star Best Apartment, Монгол</li>
+        <li><svg aria-hidden="true"><use href="#i-award"/></svg>Highly Recommended Residential Development, Монгол</li>
+      </ul>
+      <div class="dlg-actions"><button class="btn btn-ghost" type="button" data-close>Хаах</button></div>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    "use strict";
+    var motion = document.documentElement.classList.contains("motion");
+
+    /* Dialogs */
+    var opener = null;
+    document.querySelectorAll("[data-dialog]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = document.getElementById(b.dataset.dialog);
+        if (d && d.showModal) { opener = b; d.showModal(); }
+      });
+    });
+    document.querySelectorAll("dialog").forEach(function (d) {
+      d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+      d.addEventListener("close", function () { if (opener) opener.focus(); });
+    });
+
+    /* C · spotlight tabs (arrow keys move between tabs) */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".c-tab"));
+    var imgs = document.querySelectorAll(".c-media img");
+    function select(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      imgs.forEach(function (im) { im.classList.toggle("on", +im.dataset.c === i); });
+      document.getElementById("c-cur").textContent = String(i + 1).padStart(2, "0");
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") select((i + 1) % tabs.length, true);
+        if (e.key === "ArrowLeft") select((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+
+    /* D · stacked cards shrink slightly as the next one covers them */
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".d-card"));
+    function stack() {
+      if (!motion) return;
+      cards.forEach(function (c, i) {
+        var next = cards[i + 1];
+        if (!next) { c.style.setProperty("--s", 1); return; }
+        var a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+        c.style.setProperty("--s", (1 - 0.06 * p).toFixed(4));
+      });
+    }
+
+    /* F · cursor-following preview */
+    var prev = document.querySelector(".f-preview"), prevImg = prev.querySelector("img");
+    var fine = matchMedia("(hover: hover) and (min-width: 900px)");
+    document.querySelectorAll(".f-row").forEach(function (r) {
+      r.addEventListener("mouseenter", function () { if (!fine.matches) return; prevImg.src = r.dataset.img; prev.classList.add("on"); });
+      r.addEventListener("mouseleave", function () { prev.classList.remove("on"); });
+      r.addEventListener("mousemove", function (e) {
+        prev.style.setProperty("--x", (e.clientX + 24) + "px");
+        prev.style.setProperty("--y", (e.clientY - 130) + "px");
+      });
+    });
+
+    /* Switcher: highlight the variant in view */
+    var links = document.querySelectorAll(".switcher a");
+    var variants = document.querySelectorAll(".variant");
+    var ticking = false;
+    function onScroll() {
+      ticking = false;
+      var cur = null;
+      variants.forEach(function (v) { if (v.getBoundingClientRect().top < innerHeight * 0.4) cur = v.id; });
+      links.forEach(function (a) { if (a.getAttribute("href") === "#" + cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      stack();
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  })();
+  </script>
+</body>
+</html>
