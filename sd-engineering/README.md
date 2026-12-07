@@ -40,3 +40,25 @@ Put each logo in `images/partners/` (SVG or PNG on a transparent background work
 - Colours: light porcelain `#F5F6F7` and white surfaces, graphite ink `#15191E`, and Shunkhlai orange `#E8611A` for accents (`#B4470F` when orange is used for text, so it stays readable). All tokens are at the top of `styles.css`.
 - Type: Geologica (headings) and Inter (body), both from Google Fonts and both covering Mongolian Cyrillic (Ө, Ү).
 - Responsive from 375px up, visible keyboard focus, 44px+ touch targets, and reduced-motion support (the hero image's fade-in is skipped).
+
+## Red version (`red.html`)
+
+This is a redesign of the uploaded "construction_llc_3" draft. It keeps that draft's brand red (#E31E24), roofline logo, Manrope/Inter fonts, Mongolian-first copy with an EN toggle, and side dots. The content is replaced with the verified facts used in `index.html`.
+
+- **Removed (unverified in the draft):**
+  - 15+ years, 40+ projects, 250+ engineers, 100%
+  - ISO 9001 and "zero incident" claims
+  - projects 03/04 and their stock photos
+  - partners Skytel, GS25, NTV, DSG and Shunkhlai Energy
+  - the "Capital House" address
+  - the inquiry form
+- **Added:**
+  - an Apple-style expanding hero image
+  - a statement that lights up word by word
+  - project cards with native `<dialog>` details
+  - an awards section
+  - contact rows instead of a form
+- **To confirm:**
+  - The logo is a redrawn placeholder. Replace it with the official file.
+  - The service bullet points describe typical project-management scope.
+  - The APU/GSD partner tiles are unconfirmed.
