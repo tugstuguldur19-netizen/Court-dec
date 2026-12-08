@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SD Engineering &amp; Construction ХХК | Барилгын төслийн менежмент</title>
+  <meta name="description" content="Барилгын төслийн менежмент, зөвлөх үйлчилгээ. Jardin Residence хотхон болон Мөсөн өргөө спорт ордныг барьсан баг. Шунхлай Холдингийн гишүүн компани.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D3222A'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+  <script>
+    document.documentElement.classList.add("js");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+  </script>
+  <style>
+    /* ------------------------------------------------------------------
+       Tokens
+       Paper, concrete, graphite, steel, signal red.
+       Red always means one thing: SD's work, or "you are here".
+       ------------------------------------------------------------------ */
+    :root {
+      --paper: #FFFFFF;
+      --concrete: #EEF0ED;
+      --graphite: #1E2226;
+      --steel: #5F6B74;
+      --rule: #D3D7D2;
+      --red: #D3222A;
+      --red-deep: #B01A21;
+
+      --cond: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+
+      --wrap: 75rem;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --header: 4.25rem;
+      --section: clamp(5rem, 10vw, 8.5rem);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      margin: 0; background: var(--paper); color: var(--graphite);
+      font: 400 1.0625rem/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    h1, h2, h3 { font-family: var(--cond); font-weight: 600; margin: 0; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+    p, ul, ol, dl, dd, figure, table { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    ::selection { background: var(--graphite); color: #fff; }
+
+    .wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+    .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--graphite); color: #fff; padding: .7rem 1rem; text-decoration: none; }
+    .skip:focus { top: 1rem; }
+
+    /* Shared 12-column section layout: heading column + content column */
+    .grid { display: grid; gap: 2.5rem var(--gutter); }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(12, 1fr); }
+      .grid > .side { grid-column: 1 / span 4; }
+      .grid > .main { grid-column: 5 / -1; }
+    }
+    .section { padding: var(--section) 0; }
+    .section + .section { border-top: 1px solid var(--rule); }
+    .concrete { background: var(--concrete); border-top: 0 !important; }
+    .concrete + .section { border-top: 0; }
+    .h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); }
+    .side .note { color: var(--steel); margin-top: 1rem; max-width: 22rem; font-size: 1rem; }
+    @media (min-width: 960px) { .side .sticky { position: sticky; top: calc(var(--header) + 2rem); } }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: 0 1.35rem;
+      font: 600 1rem/1 var(--sans); text-decoration: none; border-radius: 2px;
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .btn-primary { background: var(--graphite); color: #fff; }
+    .btn-primary:hover { background: var(--red-deep); }
+    .btn-line { border: 1.5px solid var(--graphite); }
+    .btn-line:hover { background: var(--graphite); color: #fff; }
+
+    /* ------------------------------------------------------------------
+       Header: each link carries a progress track for its section
+       ------------------------------------------------------------------ */
+    .header {
+      position: sticky; top: 0; z-index: 50; height: var(--header);
+      background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .header .wrap { height: 100%; display: flex; align-items: center; gap: 2rem; }
+    .logo { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; }
+    .logo b { font: 700 1.6rem/1 var(--cond); color: var(--red); letter-spacing: -.02em; }
+    .logo span { font: 500 .95rem/1.1 var(--cond); color: var(--graphite); }
+    .nav { display: flex; gap: 1.75rem; margin-left: auto; height: 100%; }
+    .nav a {
+      position: relative; display: flex; align-items: center; height: 100%;
+      font: 500 .95rem/1 var(--sans); text-decoration: none; color: var(--steel); white-space: nowrap;
+    }
+    .nav a:hover, .nav a[aria-current="true"] { color: var(--graphite); }
+    .nav a::before, .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; }
+    .nav a::before { background: transparent; }
+    .nav a::after { background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+    .nav a[aria-current="true"]::before { background: var(--concrete); }
+    .tools { display: flex; align-items: center; gap: .5rem; }
+    .lang button { min-width: 44px; min-height: 44px; font: 600 .85rem/1 var(--sans); color: var(--steel); }
+    .lang button[aria-pressed="true"] { color: var(--graphite); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+    .menu-btn { display: none; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--graphite); border-radius: 2px; font: 600 .9rem/1 var(--sans); }
+
+    @media (max-width: 1080px) {
+      .menu-btn { display: inline-flex; align-items: center; }
+      .tools { margin-left: auto; }
+      .nav {
+        position: fixed; inset: var(--header) 0 auto; height: auto; margin: 0; flex-direction: column; gap: 0;
+        background: var(--paper); border-bottom: 1px solid var(--rule); padding: .5rem var(--gutter) 1.5rem;
+        display: none;
+      }
+      .nav.open { display: flex; }
+      .nav a { height: 3.5rem; font: 600 1.4rem/1 var(--cond); color: var(--graphite); border-bottom: 1px solid var(--rule); }
+      .nav a::before, .nav a::after { display: none; }
+      .nav a[aria-current="true"] { color: var(--red-deep); }
+    }
+    @media (max-width: 480px) { .logo span { display: none; } }
+
+    /* ------------------------------------------------------------------
+       Hero: headline + project programme (Gantt)
+       ------------------------------------------------------------------ */
+    .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 8vw, 6rem); }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; max-width: 21ch; }
+    .hero-row { display: grid; gap: 2rem; margin-top: clamp(2rem, 4vw, 3rem); align-items: end; }
+    @media (min-width: 960px) { .hero-row { grid-template-columns: repeat(12, 1fr); } .hero-row .lede { grid-column: 1 / span 6; } .hero-row .actions { grid-column: 8 / -1; justify-self: end; } }
+    .lede { font-size: clamp(1.1rem, 1.5vw, 1.25rem); max-width: 36rem; color: var(--graphite); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    .programme { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
+    .programme figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; color: var(--steel); font-size: .95rem; margin-bottom: 1.25rem; }
+    .programme figcaption strong { color: var(--graphite); font-weight: 600; }
+    .gantt { position: relative; border-top: 1.5px solid var(--graphite); border-bottom: 1px solid var(--rule); }
+    .gantt::before { /* vertical grid lines, 12 columns */
+      content: ""; position: absolute; inset: 0 0 0 var(--label); pointer-events: none;
+      background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%; opacity: .7;
+    }
+    .gantt { --label: 13rem; }
+    .g-row { position: relative; display: grid; grid-template-columns: var(--label) 1fr; align-items: center; min-height: 3.25rem; border-bottom: 1px solid var(--rule); }
+    .g-row:last-child { border-bottom: 0; }
+    .g-name { font: 500 1rem/1.25 var(--sans); padding-right: 1rem; }
+    .g-track { position: relative; height: 100%; }
+    .g-bar {
+      position: absolute; top: 50%; height: 14px; margin-top: -7px; left: var(--s); width: var(--w);
+      background: var(--graphite); transform-origin: 0 50%;
+    }
+    .g-row.sd { min-height: 3.75rem; }
+    .g-row.sd .g-name { color: var(--red-deep); font-weight: 600; }
+    .g-row.sd .g-bar { background: var(--red); height: 6px; margin-top: -3px; }
+    .g-row.sd .g-bar::before, .g-row.sd .g-bar::after { content: ""; position: absolute; top: -6px; width: 2px; height: 18px; background: var(--red); }
+    .g-row.sd .g-bar::before { left: 0; }
+    .g-row.sd .g-bar::after { right: 0; }
+    .g-axis { display: grid; grid-template-columns: var(--label) 1fr; color: var(--steel); font-size: .88rem; padding-top: .7rem; }
+    .g-axis span:last-child { display: flex; justify-content: space-between; }
+    .motion .g-bar { animation: draw 1s var(--ease) both; animation-delay: calc(.35s + var(--i) * .14s); }
+    @keyframes draw { from { transform: scaleX(0); } }
+    @media (max-width: 700px) {
+      .gantt { --label: 0rem; }
+      .g-row { grid-template-columns: 1fr; padding: .7rem 0 .9rem; min-height: 0; gap: .45rem; }
+      .g-track { height: 14px; }
+      .g-row.sd .g-track { height: 18px; }
+      .g-axis { grid-template-columns: 1fr; }
+      .g-axis > span:first-child { display: none; }
+    }
+
+    /* ------------------------------------------------------------------
+       About
+       ------------------------------------------------------------------ */
+    .statement { font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.45; max-width: 34em; }
+    .about-body { display: grid; gap: 3rem; margin-top: 3rem; }
+    @media (min-width: 760px) { .about-body { grid-template-columns: 1fr 1fr; gap: var(--gutter); } }
+    .about-body p + p { margin-top: 1rem; }
+    .about-body .copy p { color: var(--graphite); max-width: 32rem; }
+    .history h3 { font: 600 1.15rem/1.2 var(--cond); margin-bottom: .75rem; }
+    .history li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--rule); }
+    .history li:last-child { border-bottom: 1px solid var(--rule); }
+    .history time, .history .yr { font: 600 1.05rem/1.4 var(--cond); }
+    .history span { font-size: .98rem; line-height: 1.5; }
+
+    /* ------------------------------------------------------------------
+       Services: rows, not cards
+       ------------------------------------------------------------------ */
+    .svc { border-top: 1.5px solid var(--graphite); }
+    .svc-item { display: grid; gap: 1rem 2.5rem; padding: 2rem 0 2.25rem; border-bottom: 1px solid var(--rule); }
+    @media (min-width: 760px) { .svc-item { grid-template-columns: 15rem 1fr; } }
+    .svc-item h3 { font-size: clamp(1.55rem, 2.4vw, 2rem); }
+    .svc-item p { max-width: 36rem; }
+    .svc-item ul { margin-top: 1rem; display: grid; gap: .35rem; color: var(--steel); font-size: .98rem; }
+    .svc-item li { padding-left: 1.1rem; position: relative; }
+    .svc-item li::before { content: ""; position: absolute; left: 0; top: .78em; width: .5rem; height: 1.5px; background: var(--steel); }
+
+    /* ------------------------------------------------------------------
+       Projects: photo + drawing title block
+       ------------------------------------------------------------------ */
+    .projects-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .project + .project { margin-top: clamp(4rem, 9vw, 7rem); }
+    .sheet { position: relative; }
+    .sheet img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--rule); }
+    .tblock {
+      background: var(--paper); border: 1.5px solid var(--graphite);
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    @media (min-width: 960px) {
+      .tblock { position: absolute; right: 0; bottom: 0; width: 30rem; transform: translateY(2.5rem); }
+      .project-more { padding-top: 2.5rem; }
+    }
+    @media (max-width: 959px) { .tblock { border-top: 0; } }
+    .tblock > div { padding: .7rem .9rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-width: 0; }
+    .tblock > div:nth-child(2n) { border-right: 0; }
+    .tblock .title { grid-column: 1 / -1; border-right: 0; padding: .9rem; }
+    .tblock .k { display: block; font-size: .78rem; color: var(--steel); line-height: 1.3; }
+    .tblock .v { display: block; font-weight: 600; font-size: .98rem; line-height: 1.35; margin-top: .15rem; }
+    .tblock .title .v { font: 600 clamp(1.45rem, 2.4vw, 1.9rem)/1.1 var(--cond); margin-top: .25rem; }
+    .tblock .act { grid-column: 1 / -1; border-right: 0; border-bottom: 0; padding: 0; }
+    .more-btn {
+      width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 .9rem;
+      font: 600 .98rem/1 var(--sans); background: var(--graphite); color: #fff; transition: background-color .2s var(--ease);
+    }
+    .more-btn:hover { background: var(--red-deep); }
+    .more-btn .sign { position: relative; width: 14px; height: 14px; }
+    .more-btn .sign::before, .more-btn .sign::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; transition: transform .3s var(--ease); }
+    .more-btn .sign::after { transform: rotate(90deg); }
+    .more-btn[aria-expanded="true"] .sign::after { transform: rotate(0); }
+
+    .project-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease), visibility 0s linear .45s; }
+    .project-more.open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+    .project-more > div { overflow: hidden; min-height: 0; }
+    .more-inner { display: grid; gap: 2rem; padding: 2.5rem 0 .5rem; }
+    @media (min-width: 960px) { .more-inner { grid-template-columns: repeat(12, 1fr); } .more-inner > p { grid-column: 1 / span 6; } .more-inner > div { grid-column: 8 / -1; } }
+    .more-inner > p { font-size: 1.1rem; max-width: 36rem; }
+    .more-inner h4 { font: 600 1.05rem/1.2 var(--cond); margin: 0 0 .6rem; }
+    .more-inner li { padding: .6rem 0; border-top: 1px solid var(--rule); font-size: .98rem; }
+
+    /* ------------------------------------------------------------------
+       Awards table
+       ------------------------------------------------------------------ */
+    .awards { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--graphite); }
+    .awards th, .awards td { text-align: left; padding: 1.05rem 1rem 1.05rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .awards thead th { font: 500 .85rem/1.3 var(--sans); color: var(--steel); padding-top: .8rem; padding-bottom: .8rem; }
+    .awards tbody th { font: 600 1.25rem/1.25 var(--cond); }
+    .awards td { font-size: .98rem; }
+    .awards td.yr { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 700px) {
+      .awards thead { display: none; }
+      .awards tr { display: grid; grid-template-columns: 1fr; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+      .awards th, .awards td { border: 0; padding: 0; }
+      .awards tbody th { grid-column: 1 / -1; }
+      .awards td.org { grid-column: 1 / -1; color: var(--steel); }
+    }
+
+    /* ------------------------------------------------------------------
+       Partners
+       ------------------------------------------------------------------ */
+    .partners { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--graphite); }
+    @media (min-width: 760px) { .partners { grid-template-columns: repeat(4, 1fr); } }
+    .partners li { padding: 1.75rem 1.25rem 1.5rem 0; border-bottom: 1px solid var(--rule); }
+    .partners .name { display: block; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.1 var(--cond); color: var(--graphite); }
+    .partners .role { display: block; color: var(--steel); font-size: .92rem; margin-top: .4rem; }
+
+    /* ------------------------------------------------------------------
+       Contact
+       ------------------------------------------------------------------ */
+    .contact-big a { display: block; width: fit-content; font: 600 clamp(2.1rem, 5.4vw, 4.6rem)/1.05 var(--cond); letter-spacing: -.02em; text-decoration: none; padding: .15em 0; }
+    .contact-big a span { background: linear-gradient(var(--red), var(--red)) 0 100% / 0 3px no-repeat; transition: background-size .4s var(--ease); }
+    .contact-big a:hover span, .contact-big a:focus-visible span { background-size: 100% 3px; }
+    .contact-big .k { display: block; color: var(--steel); font-size: .95rem; margin-top: 2rem; }
+    .contact-big .k:first-child { margin-top: 0; }
+    .contact-addr { margin-top: 2.5rem; display: grid; gap: 1rem; font-style: normal; max-width: 30rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    .contact-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+    /* ------------------------------------------------------------------
+       Footer: the sheet's title block
+       ------------------------------------------------------------------ */
+    .footer { padding: 0 0 2.5rem; }
+    .footblock { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--graphite); }
+    @media (max-width: 759px) {
+      .footblock > div:nth-child(odd) { border-right: 1px solid var(--rule); }
+      .footblock .company { grid-column: 1 / -1; border-right: 0 !important; }
+      .footblock .company ~ div:nth-child(odd) { border-right: 0; }
+      .footblock .company ~ div:nth-child(even) { border-right: 1px solid var(--rule); }
+      .footblock > div:nth-last-child(-n+2) { border-bottom: 0; }
+      .footblock > div:last-child { grid-column: 1 / -1; border-top: 1px solid var(--rule); border-right: 0; }
+    }
+    @media (min-width: 760px) { .footblock { grid-template-columns: 2fr 1fr 1fr; } }
+    .footblock > div { padding: .9rem 1rem; border-bottom: 1px solid var(--rule); }
+    @media (min-width: 760px) {
+      .footblock > div { border-right: 1px solid var(--rule); }
+      .footblock > div:nth-child(3n) { border-right: 0; }
+      .footblock > div:nth-last-child(-n+3) { border-bottom: 0; }
+    }
+    .footblock > div:last-child { border-bottom: 0; }
+    .footblock .k { display: block; font-size: .78rem; color: var(--steel); }
+    .footblock .v { display: block; font-size: .95rem; font-weight: 500; margin-top: .15rem; }
+    .footblock .company .v { font: 700 1.35rem/1.15 var(--cond); }
+    .footblock .company .v b { color: var(--red); }
+    .footblock a { text-decoration: none; }
+    .footblock a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Үндсэн агуулга руу шилжих</a>
+
+  <header class="header" id="header">
+    <div class="wrap">
+      <a class="logo" href="#top" id="logo" aria-label="SD Engineering &amp; Construction ХХК"><b aria-hidden="true">SD</b><span aria-hidden="true">Engineering &amp; Construction</span></a>
+      <nav class="nav" id="nav" aria-label="Үндсэн цэс" data-i18n-aria="a.nav">
+        <a href="#about" data-i18n="nav.about">Бидний тухай</a>
+        <a href="#services" data-i18n="nav.services">Үйлчилгээ</a>
+        <a href="#projects" data-i18n="nav.projects">Төслүүд</a>
+        <a href="#awards" data-i18n="nav.awards">Шагнал</a>
+        <a href="#partners" data-i18n="nav.partners">Хамтрагчид</a>
+        <a href="#contact" data-i18n="nav.contact">Холбоо барих</a>
+      </nav>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Хэл" data-i18n-aria="a.lang">
+          <button type="button" data-lang="mn" aria-pressed="true" lang="mn">МН</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Цэс</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero ---------------------------------------------------------- -->
+    <section class="hero" id="top" aria-labelledby="h1">
+      <div class="wrap">
+        <h1 id="h1" data-i18n="hero.title">Барилгын төслийг эхнээс нь хүлээлгэн өгөх хүртэл удирдана.</h1>
+        <div class="hero-row">
+          <p class="lede" data-i18n="hero.lede">Бид барилгын захиалагч, хөрөнгө оруулагчийн өмнөөс төслийн хуваарь, төсөв, гүйцэтгэгч, чанарыг хянадаг. 2016 оноос Шунхлай Холдингийн гишүүн.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact" data-i18n="hero.cta1">Төслөө ярилцах</a>
+            <a class="btn btn-line" href="#projects" data-i18n="hero.cta2">Төслүүдийг үзэх</a>
+          </div>
+        </div>
+
+        <figure class="programme" aria-labelledby="prog-cap">
+          <figcaption id="prog-cap"><strong data-i18n="prog.title">Барилгын төслийн үе шатууд</strong><span data-i18n="prog.note">Улаан шугам: SD Engineering &amp; Construction-ийн хариуцах хүрээ</span></figcaption>
+          <div class="gantt">
+            <div class="g-row sd"><span class="g-name" data-i18n="prog.sd">Төслийн удирдлага</span><span class="g-track"><i class="g-bar" style="--s:0%;--w:100%;--i:0"></i></span></div>
+            <div class="g-row"><span class="g-name" data-i18n="prog.p1">Судалгаа, ТЭЗҮ</span><span class="g-track"><i class="g-bar" style="--s:0%;--w:15%;--i:1"></i></span></div>
+            <div class="g-row"><span class="g-name" data-i18n="prog.p2">Зураг төсөл</span><span class="g-track"><i class="g-bar" style="--s:11%;--w:24%;--i:2"></i></span></div>
+            <div class="g-row"><span class="g-name" data-i18n="prog.p3">Тендер, гэрээ</span><span class="g-track"><i class="g-bar" style="--s:30%;--w:13%;--i:3"></i></span></div>
+            <div class="g-row"><span class="g-name" data-i18n="prog.p4">Барилга угсралт</span><span class="g-track"><i class="g-bar" style="--s:40%;--w:50%;--i:4"></i></span></div>
+            <div class="g-row"><span class="g-name" data-i18n="prog.p5">Хүлээлгэн өгөх</span><span class="g-track"><i class="g-bar" style="--s:87%;--w:13%;--i:5"></i></span></div>
+          </div>
+          <div class="g-axis" aria-hidden="true"><span></span><span><span data-i18n="prog.start">Эхлэл</span><span data-i18n="prog.end">Ашиглалтад оруулах</span></span></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About --------------------------------------------------------- -->
+    <section class="section concrete" id="about" aria-labelledby="about-h">
+      <div class="wrap grid">
+        <div class="side"><div class="sticky">
+          <h2 class="h2" id="about-h" data-i18n="about.title">Захиалагчийн талд ажилладаг баг</h2>
+        </div></div>
+        <div class="main">
+          <p class="statement" data-i18n="about.statement">Бид Jardin Residence хотхоныг өөрсдөө санхүүжүүлж барьсан. Тиймээс төсөл бүрийг хөрөнгө оруулагчийн нүдээр харж, зардал, хугацаа, эрсдэлийг захиалагчийн талаас удирддаг.</p>
+          <div class="about-body">
+            <div class="copy">
+              <p data-i18n="about.p1">SD Engineering &amp; Construction ХХК нь 2016 онд байгуулагдсан, Шунхлай Холдингийн гишүүн компани юм. Бид барилгын төслийн менежмент, зөвлөх үйлчилгээгээр мэргэшсэн.</p>
+              <p data-i18n="about.p2">Монголын барилгачдын үндэсний ассоциацийн удирдах зөвлөлд ажиллаж, Барилга, хот байгуулалтын яамны ажлын хэсэгт оролцон салбарын бодлого боловсруулахад хувь нэмрээ оруулдаг.</p>
+            </div>
+            <div class="history">
+              <h3 data-i18n="hist.title">Он дараалал</h3>
+              <ol>
+                <li><span class="yr">2011</span><span data-i18n="hist.2011">Монголын барилгачдын үндэсний ассоциацийн удирдах зөвлөлийн гишүүн</span></li>
+                <li><span class="yr">2015–2016</span><span data-i18n="hist.2015">Jardin Residence хотхоныг санхүүжүүлж, барьсан</span></li>
+                <li><span class="yr">2016</span><span data-i18n="hist.2016">Шунхлай Холдингийн бүрэлдэхүүнд компани байгуулагдсан</span></li>
+                <li><span class="yr">2020–2021</span><span data-i18n="hist.2020">Мөсөн өргөө спорт ордон International Property Awards-аар шалгарсан</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services ------------------------------------------------------ -->
+    <section class="section" id="services" aria-labelledby="svc-h">
+      <div class="wrap grid">
+        <div class="side"><div class="sticky">
+          <h2 class="h2" id="svc-h" data-i18n="svc.title">Бидний үйлчилгээ</h2>
+          <p class="note" data-i18n="svc.note">Анхны судалгаанаас эхлээд түлхүүр хүлээлгэн өгөх өдөр хүртэл.</p>
+        </div></div>
+        <div class="main svc">
+          <div class="svc-item">
+            <h3 data-i18n="s1.t">Төслийн менежмент</h3>
+            <div>
+              <p data-i18n="s1.d">Захиалагчийн өмнөөс төслийг удирдана: хуваарь, төсөв, гүйцэтгэгч, чанарын хяналтыг зураг төслөөс эхлээд хүлээлгэн өгөх хүртэл.</p>
+              <ul>
+                <li data-i18n="s1.b1">Ажлын хуваарь, төсвийн төлөвлөлт ба хяналт</li>
+                <li data-i18n="s1.b2">Гүйцэтгэгч сонгох, тэдний ажлыг уялдуулах</li>
+                <li data-i18n="s1.b3">Чанарын хяналт, ашиглалтад хүлээлгэн өгөх</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-item">
+            <h3 data-i18n="s2.t">Зөвлөх үйлчилгээ</h3>
+            <div>
+              <p data-i18n="s2.d">Барилгын ажлын өмнө болон явцад хараат бус зөвлөгөө: техник, эдийн засгийн үндэслэл, зураг төслийн хяналт, худалдан авалт, норм дүрмийн шаардлага.</p>
+              <ul>
+                <li data-i18n="s2.b1">Техник, эдийн засгийн үндэслэл</li>
+                <li data-i18n="s2.b2">Зураг төслийн хяналт</li>
+                <li data-i18n="s2.b3">Худалдан авалт, норм дүрмийн шаардлага</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-item">
+            <h3 data-i18n="s3.t">Хөрөнгө оруулагчийн зөвлөгөө</h3>
+            <div>
+              <p data-i18n="s3.d">Өөрсдөө хөрөнгө оруулж барилга барьсан туршлагадаа тулгуурлан зардал, хугацаа, эрсдэлийг захиалагчийн нүдээр үнэлнэ.</p>
+              <ul>
+                <li data-i18n="s3.b1">Зардал, хугацаа, эрсдэлийн үнэлгээ</li>
+                <li data-i18n="s3.b2">Хөрөнгө оруулалтын шийдвэрт дэмжлэг</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects ------------------------------------------------------ -->
+    <section class="section concrete" id="projects" aria-labelledby="prj-h">
+      <div class="wrap">
+        <div class="grid projects-head">
+          <div class="side"><h2 class="h2" id="prj-h" data-i18n="prj.title">Төслүүд</h2></div>
+          <p class="main note" style="color:var(--steel);max-width:34rem;align-self:end" data-i18n="prj.note">Манай багийн хэрэгжүүлсэн хоёр төсөл. Хоёулаа International Property Awards-аар шалгарсан.</p>
+        </div>
+
+        <article class="project" aria-labelledby="p1-t">
+          <div class="sheet">
+            <img src="../images/musun-urguu.jpg" width="1070" height="630" alt="Мөсөн өргөө спорт ордны зураглал: мөнгөлөг заал, гадна шат, улаан үүдний барилга" data-i18n-alt="p1.alt">
+            <div class="tblock">
+              <div class="title"><span class="k" data-i18n="k.project">Төсөл</span><h3 class="v" id="p1-t" data-i18n="p1.name">Мөсөн өргөө спорт ордон</h3></div>
+              <div><span class="k" data-i18n="k.client">Захиалагч</span><span class="v" data-i18n="p1.client">Steppe Arena ХХК</span></div>
+              <div><span class="k" data-i18n="k.capacity">Багтаамж</span><span class="v" data-i18n="p1.cap">2,600 суудал</span></div>
+              <div><span class="k" data-i18n="k.standard">Стандарт</span><span class="v" data-i18n="p1.std">Олимпийн</span></div>
+              <div><span class="k" data-i18n="k.award">Шагнал</span><span class="v">IPA 2020–2021</span></div>
+              <div class="act"><button class="more-btn" type="button" aria-expanded="false" aria-controls="p1-more"><span class="t" data-i18n="more">Дэлгэрэнгүй</span><span class="sign" aria-hidden="true"></span></button></div>
+            </div>
+          </div>
+          <div class="project-more" id="p1-more"><div>
+            <div class="more-inner">
+              <p data-i18n="p1.long">Захиалагч Steppe Arena ХХК-д зориулан Олимпийн стандартын дагуу барьсан 2,600 суудалтай спорт ордон. Төсөл 2020–2021 оны International Property Awards-аар шалгарсан.</p>
+              <div><h4 data-i18n="k.awards">Шагнал</h4><ul><li>International Property Awards 2020–2021</li></ul></div>
+            </div>
+          </div></div>
+        </article>
+
+        <article class="project" aria-labelledby="p2-t">
+          <div class="sheet">
+            <img src="../images/jardin-residence.jpg" width="1070" height="708" loading="lazy" alt="Jardin Residence хотхоны үүдний хаалга, ард нь орон сууцны барилгууд" data-i18n-alt="p2.alt">
+            <div class="tblock">
+              <div class="title"><span class="k" data-i18n="k.project">Төсөл</span><h3 class="v" id="p2-t">Jardin Residence</h3></div>
+              <div><span class="k" data-i18n="k.type">Төрөл</span><span class="v" data-i18n="p2.type">Тансаг зэрэглэлийн орон сууц</span></div>
+              <div><span class="k" data-i18n="k.built">Барьсан он</span><span class="v">2015–2016</span></div>
+              <div><span class="k" data-i18n="k.role">Бидний оролцоо</span><span class="v" data-i18n="p2.role">Санхүүжүүлж, барьсан</span></div>
+              <div><span class="k" data-i18n="k.award">Шагнал</span><span class="v" data-i18n="p2.aw">IPA, 3 шагнал</span></div>
+              <div class="act"><button class="more-btn" type="button" aria-expanded="false" aria-controls="p2-more"><span class="t" data-i18n="more">Дэлгэрэнгүй</span><span class="sign" aria-hidden="true"></span></button></div>
+            </div>
+          </div>
+          <div class="project-more" id="p2-more"><div>
+            <div class="more-inner">
+              <p data-i18n="p2.long">Манай баг 2015–2016 онд бүрэн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон. Энэ туршлага нь бидний захиалагчид өгдөг зөвлөгөөний үндэс болсон.</p>
+              <div><h4 data-i18n="k.awards">Шагнал</h4><ul>
+                <li>International Property Awards Asia-Pacific: Best Apartment</li>
+                <li><span>5 Star Best Apartment</span>, <span data-i18n="mongolia">Монгол</span></li>
+                <li><span>Highly Recommended Residential Development</span>, <span data-i18n="mongolia">Монгол</span></li>
+              </ul></div>
+            </div>
+          </div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Awards -------------------------------------------------------- -->
+    <section class="section" id="awards" aria-labelledby="aw-h">
+      <div class="wrap grid">
+        <div class="side"><div class="sticky">
+          <h2 class="h2" id="aw-h" data-i18n="aw.title">Шагнал</h2>
+          <p class="note" data-i18n="aw.note">International Property Awards-аас манай багийн хоёр төсөлд олгосон шагнал, үнэлгээ.</p>
+        </div></div>
+        <div class="main">
+          <table class="awards">
+            <thead><tr><th scope="col" data-i18n="aw.c1">Шагнал</th><th scope="col" data-i18n="aw.c2">Ангилал</th><th scope="col" data-i18n="aw.c3">Төсөл</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Best Apartment</th><td class="org">International Property Awards Asia-Pacific</td><td>Jardin Residence</td></tr>
+              <tr><th scope="row">5 Star Best Apartment</th><td class="org" data-i18n="mongolia">Монгол</td><td>Jardin Residence</td></tr>
+              <tr><th scope="row">Highly Recommended Residential Development</th><td class="org" data-i18n="mongolia">Монгол</td><td>Jardin Residence</td></tr>
+              <tr><th scope="row" data-i18n="aw.musun">Шалгарсан төсөл</th><td class="org">International Property Awards 2020–2021</td><td data-i18n="p1.name">Мөсөн өргөө спорт ордон</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners ------------------------------------------------------ -->
+    <section class="section" id="partners" aria-labelledby="pt-h">
+      <div class="wrap grid">
+        <div class="side"><div class="sticky">
+          <h2 class="h2" id="pt-h" data-i18n="pt.title">Хамтрагчид</h2>
+          <p class="note" data-i18n="pt.note">Групп компани, захиалагч болон хамтран ажилладаг байгууллагууд.</p>
+        </div></div>
+        <div class="main">
+          <!-- Replace a .name span with <img src="../images/partners/name.svg" alt="Name" height="40"> when logo files arrive -->
+          <ul class="partners">
+            <li><span class="name">Shunkhlai Holding</span><span class="role" data-i18n="pt.group">Групп компани</span></li>
+            <li><span class="name">Steppe Arena</span><span class="role" data-i18n="pt.client">Захиалагч</span></li>
+            <li><span class="name">APU</span><span class="role" data-i18n="pt.partner">Хамтрагч</span></li>
+            <li><span class="name">GSD</span><span class="role" data-i18n="pt.partner">Хамтрагч</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact ------------------------------------------------------- -->
+    <section class="section concrete" id="contact" aria-labelledby="ct-h">
+      <div class="wrap grid">
+        <div class="side"><div class="sticky">
+          <h2 class="h2" id="ct-h" data-i18n="ct.title">Төслийнхөө талаар ярилцъя</h2>
+          <p class="note" data-i18n="ct.note">Утсаар эсвэл и-мэйлээр холбогдоорой. Уулзалт товлоод төслийг тань хамтдаа авч үзье.</p>
+        </div></div>
+        <div class="main">
+          <div class="contact-big">
+            <span class="k" data-i18n="ct.phone">Утас</span>
+            <a href="tel:+97670072020"><span>+976 7007 2020</span></a>
+            <span class="k" data-i18n="ct.email">И-мэйл</span>
+            <a href="mailto:office@sdec.mn"><span>office@sdec.mn</span></a>
+          </div>
+          <address class="contact-addr">
+            <span data-i18n="ct.address">Улаанбаатар хот, Хан-Уул дүүрэг, 20-р хороо, Хан-Уул тауэр, 601 тоот</span>
+            <span class="contact-links">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Khan-Uul+Tower+Ulaanbaatar" target="_blank" rel="noopener" data-i18n="ct.map">Газрын зураг дээр харах</a>
+              <a href="https://www.facebook.com/sdecmn/" target="_blank" rel="noopener">Facebook</a>
+            </span>
+          </address>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: drawing title block ----------------------------------- -->
+  <footer class="footer concrete">
+    <div class="wrap">
+      <div class="footblock">
+        <div class="company"><span class="k" data-i18n="f.company">Компани</span><span class="v"><b>SD</b> Engineering &amp; Construction <span data-i18n="f.llc">ХХК</span></span></div>
+        <div><span class="k" data-i18n="f.group">Групп</span><span class="v"><a href="https://www.sg.mn/en/" target="_blank" rel="noopener" data-i18n="f.sg">Шунхлай Холдинг</a></span></div>
+        <div><span class="k" data-i18n="f.founded">Байгуулагдсан</span><span class="v">2016</span></div>
+        <div><span class="k" data-i18n="ct.address.k">Хаяг</span><span class="v" data-i18n="f.addr">Хан-Уул тауэр, 601 тоот, Улаанбаатар</span></div>
+        <div><span class="k" data-i18n="ct.phone">Утас</span><span class="v"><a href="tel:+97670072020">+976 7007 2020</a></span></div>
+        <div><span class="k" data-i18n="ct.email">И-мэйл</span><span class="v"><a href="mailto:office@sdec.mn">office@sdec.mn</a></span></div>
+        <div><span class="k">©</span><span class="v"><span id="year">2026</span> SD Engineering &amp; Construction</span></div>
+        <div><span class="k" data-i18n="f.web">Вэб</span><span class="v">sdec.mn</span></div>
+        <div><span class="k" data-i18n="f.top">Хуудас</span><span class="v"><a href="#top" data-i18n="f.toplink">Дээш буцах</a></span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var EN = {
+      "meta.title": "SD Engineering & Construction LLC | Construction project management",
+      "meta.desc": "Construction project management and consulting in Ulaanbaatar. The team behind Jardin Residence and the Musun Urguu sports hall. Part of Shunkhlai Holding.",
+      "skip": "Skip to content", "menu": "Menu", "more": "Read more", "less": "Show less",
+      "a.nav": "Main", "a.lang": "Language",
+      "nav.about": "About", "nav.services": "Services", "nav.projects": "Projects", "nav.awards": "Awards", "nav.partners": "Partners", "nav.contact": "Contact",
+      "hero.title": "We manage construction projects from the first study to handover.",
+      "hero.lede": "On behalf of building owners and investors, we control a project’s schedule, budget, contractors and quality. Part of Shunkhlai Holding since 2016.",
+      "hero.cta1": "Discuss your project", "hero.cta2": "See our projects",
+      "prog.title": "The stages of a building project", "prog.note": "Red line: what SD Engineering & Construction is responsible for",
+      "prog.sd": "Project management", "prog.p1": "Feasibility study", "prog.p2": "Design", "prog.p3": "Tender and contracts", "prog.p4": "Construction", "prog.p5": "Handover",
+      "prog.start": "Start", "prog.end": "Ready for use",
+      "about.title": "A team that works on the owner’s side",
+      "about.statement": "We funded and built Jardin Residence ourselves. So we look at every project the way an investor does, and manage cost, time and risk from the owner’s side.",
+      "about.p1": "SD Engineering & Construction LLC was founded in 2016 and is part of Shunkhlai Holding. We specialise in construction project management and consulting.",
+      "about.p2": "We sit on the board of the Mongolian National Construction Association and take part in the Ministry of Construction and Urban Development’s working group, helping shape the industry’s policies.",
+      "hist.title": "Timeline",
+      "hist.2011": "Board member of the Mongolian National Construction Association",
+      "hist.2015": "Funded and built Jardin Residence",
+      "hist.2016": "Company founded as part of Shunkhlai Holding",
+      "hist.2020": "Musun Urguu sports hall recognised at the International Property Awards",
+      "svc.title": "What we do", "svc.note": "From the first study to the day the keys are handed over.",
+      "s1.t": "Project management", "s1.d": "We run the project on the owner’s behalf: schedule, budget, contractors and quality control, from design to handover.",
+      "s1.b1": "Schedule and budget planning and control", "s1.b2": "Selecting contractors and coordinating their work", "s1.b3": "Quality control and handover into use",
+      "s2.t": "Consulting", "s2.d": "Independent advice before and during construction: feasibility, design review, procurement and regulatory requirements.",
+      "s2.b1": "Feasibility studies", "s2.b2": "Design review", "s2.b3": "Procurement and regulatory requirements",
+      "s3.t": "Investor advice", "s3.d": "Drawing on our own experience of funding a development, we assess cost, time and risk the way an owner would.",
+      "s3.b1": "Cost, schedule and risk assessment", "s3.b2": "Support for investment decisions",
+      "prj.title": "Projects", "prj.note": "Two projects our team delivered. Both were recognised by the International Property Awards.",
+      "k.project": "Project", "k.client": "Client", "k.capacity": "Capacity", "k.standard": "Standard", "k.award": "Award", "k.awards": "Awards",
+      "k.type": "Type", "k.built": "Built", "k.role": "Our role",
+      "p1.name": "Musun Urguu sports hall", "p1.client": "Steppe Arena LLC", "p1.cap": "2,600 seats", "p1.std": "Olympic",
+      "p1.alt": "Rendering of the Musun Urguu sports hall: a silver hall with an external stair tower beside a red entrance block",
+      "p1.long": "A 2,600-seat sports hall built to Olympic standards for our client, Steppe Arena LLC. The project was recognised in the 2020–2021 International Property Awards.",
+      "p2.type": "Luxury residential", "p2.role": "Funded and built", "p2.aw": "IPA, 3 awards",
+      "p2.alt": "Gated entrance to Jardin Residence at dusk, with apartment buildings behind",
+      "p2.long": "A luxury residential development that our team fully funded and built in 2015–2016. That experience is the basis of the advice we give our clients.",
+      "mongolia": "Mongolia",
+      "aw.title": "Awards", "aw.note": "Awards and citations from the International Property Awards for two of our team’s projects.",
+      "aw.c1": "Award", "aw.c2": "Category", "aw.c3": "Project", "aw.c4": "Year", "aw.musun": "Recognised project",
+      "pt.title": "Partners", "pt.note": "Our group, our clients and the companies we work with.",
+      "pt.group": "Group", "pt.client": "Client", "pt.partner": "Partner",
+      "ct.title": "Talk to us about your project", "ct.note": "Call or email us. We’ll set up a meeting and go through your project together.",
+      "ct.phone": "Phone", "ct.email": "Email", "ct.address": "Khan-Uul Tower, office 601, 20th khoroo, Khan-Uul district, Ulaanbaatar, Mongolia",
+      "ct.map": "View on map", "ct.address.k": "Address",
+      "f.company": "Company", "f.llc": "LLC", "f.group": "Group", "f.sg": "Shunkhlai Holding", "f.founded": "Founded",
+      "f.addr": "Khan-Uul Tower, office 601, Ulaanbaatar", "f.web": "Web", "f.top": "Page", "f.toplink": "Back to top"
+    };
+
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="description"]');
+    var MN = { "meta.title": document.title, "meta.desc": meta.content, "more": "Дэлгэрэнгүй", "less": "Хураах", "a.nav": "Үндсэн цэс", "a.lang": "Хэл" };
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { if (!(el.dataset.i18n in MN)) MN[el.dataset.i18n] = el.textContent; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { MN[el.dataset.i18nAlt] = el.alt; });
+
+    var lang = "mn";
+    function t(k) { var d = lang === "en" ? EN : MN; return d[k] != null ? d[k] : MN[k]; }
+    function apply(l) {
+      lang = l === "en" ? "en" : "mn";
+      root.lang = lang;
+      document.title = t("meta.title"); meta.content = t("meta.desc");
+      document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.dataset.i18nAlt); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+      document.getElementById("logo").setAttribute("aria-label", lang === "en" ? "SD Engineering & Construction LLC" : "SD Engineering & Construction ХХК");
+      document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+      document.querySelectorAll(".more-btn").forEach(label);
+      try { localStorage.setItem("sd-lang", lang); } catch (e) {}
+    }
+    document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.lang); }); });
+
+    /* Read more */
+    function label(b) { b.querySelector(".t").textContent = t(b.getAttribute("aria-expanded") === "true" ? "less" : "more"); }
+    document.querySelectorAll(".more-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", String(open));
+        document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open", open);
+        label(b);
+      });
+    });
+
+    /* Mobile menu */
+    var nav = document.getElementById("nav"), menu = document.querySelector(".menu-btn");
+    function setMenu(o) { menu.setAttribute("aria-expanded", String(o)); nav.classList.toggle("open", o); }
+    menu.addEventListener("click", function () { setMenu(menu.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+
+    /* Section progress in the nav (each link's red track fills as you read its section) */
+    var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = innerHeight, probe = vh * 0.35, maxY = document.documentElement.scrollHeight - vh, atEnd = scrollY >= maxY - 2;
+      secs.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, (probe - r.top) / r.height));
+        if (atEnd && i === secs.length - 1) p = 1;
+        links[i].style.setProperty("--p", p.toFixed(3));
+        var current = atEnd ? i === secs.length - 1 : (r.top <= probe && r.bottom > probe);
+        if (current) links[i].setAttribute("aria-current", "true"); else links[i].removeAttribute("aria-current");
+      });
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var q = new URLSearchParams(location.search).get("lang"), saved = null;
+    try { saved = localStorage.getItem("sd-lang"); } catch (e) {}
+    apply(q || saved || "mn");
+    update();
+  })();
+  </script>
+</body>
+</html>

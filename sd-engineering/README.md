@@ -62,3 +62,17 @@ This is a redesign of the uploaded "construction_llc_3" draft. It keeps that dra
   - The logo is a redrawn placeholder. Replace it with the official file.
   - The service bullet points describe typical project-management scope.
   - The APU/GSD partner tiles are unconfirmed.
+
+## Alternative version (`alt/index.html`)
+
+This is a second design direction for the client to compare with `red.html` and the uploaded v4 draft. It was built from scratch with the same verified content.
+
+- **Concept:** the page uses two documents a project manager actually works with.
+  - The hero is a Gantt chart of a project's stages. A red bar marks the span SD manages, and the bars draw in once on load.
+  - Each project photo carries a drawing title block (project, client, capacity, award), and the footer is the title block of the sheet.
+- **Navigation:** each header link has a red track that fills as you read its section. Clicking a link jumps to the section.
+- **Type and palette:**
+  - IBM Plex Sans Condensed for display and IBM Plex Sans for text (both cover Mongolian Ө/Ү)
+  - white, concrete #EEF0ED, graphite #1E2226, steel #5F6B74, signal red #D3222A
+  - red only ever means "SD's work" or "you are here"
+- **Same open items as above:** APU/GSD partners, the service bullet points, the 2011 vs 2016 dates, and a review of the Mongolian copy. No logo file is used; the "SD" wordmark is typeset.
