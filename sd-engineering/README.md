@@ -76,3 +76,17 @@ This is a second design direction for the client to compare with `red.html` and 
   - white, concrete #EEF0ED, graphite #1E2226, steel #5F6B74, signal red #D3222A
   - red only ever means "SD's work" or "you are here"
 - **Same open items as above:** APU/GSD partners, the service bullet points, the 2011 vs 2016 dates, and a review of the Mongolian copy. No logo file is used; the "SD" wordmark is typeset.
+
+## VIP 3D version (`vip/index.html`)
+
+A third direction: very little text, lots of white space and a real 3D centrepiece.
+
+- **Hero:** a white architectural presentation model, rendered with Three.js (`vip/three.min.js`, r149, MIT, vendored so it works offline). Scrolling plays the project in four stages:
+  1. Study: the site boundary draws itself in red.
+  2. Design: a wireframe of the building appears.
+  3. Construction: the floors drop into place and a red tower crane climbs with them.
+  4. Handover: the crane leaves and the windows light up.
+- **Sections:** one-line About with three figures (2016 / 2,600 / 4), three service titles with Read more, two projects with project dialogs, partners, and a large contact block. No form.
+- **Fonts:** Cormorant Garamond (display) and Onest (text). Both cover Mongolian Cyrillic.
+- **Accessibility:** with reduced motion the finished model is shown as a still. Without WebGL the hero falls back to the Musun Urguu photo. axe reports no violations at 1440px and 390px.
+- **Still to confirm:** the same open items as the other versions (logo file, APU/GSD, 2011 vs 2016 dates, Mongolian copy review).
