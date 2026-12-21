@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD Engineering: hero concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1D2024;--s:#5E646B;--r:#D7191F;--rule:#DFE1E3;--stone:#F3F4F4}
+*{box-sizing:border-box}body{margin:0;font:400 16px/1.6 Geist,Arial,sans-serif;color:var(--g);background:#fff}
+section{position:relative;height:900px;overflow:hidden}
+.bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:2.2rem;height:76px;padding:0 64px;z-index:3;font-size:14px}
+.bar .logo{display:flex;align-items:center;gap:.7rem;margin-right:auto;font-weight:500;font-size:15px}
+.bar .logo i{display:grid;place-items:center;width:32px;height:32px;background:var(--r);color:#fff;font-style:normal;font-size:12px}
+.bar a{color:inherit;text-decoration:none;opacity:.8;white-space:nowrap}.bar .on{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;font-weight:500;font-size:15px;text-decoration:none;border:1px solid currentColor}
+h1{margin:0;font-weight:400;letter-spacing:-.04em;line-height:1.02}
+
+/* A: cinematic photo */
+#a{color:#fff;background:#222}
+#a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+#a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,19,.78) 0%,rgba(14,16,19,.45) 45%,rgba(14,16,19,.05) 80%),linear-gradient(0deg,rgba(14,16,19,.55),rgba(14,16,19,0) 40%)}
+#a .in{position:absolute;left:64px;bottom:96px;z-index:2;max-width:760px}
+#a h1{font-size:84px}
+#a p{margin:28px 0 0;font-size:18px;max-width:30rem;opacity:.85}
+#a .cta{display:flex;gap:12px;margin-top:34px}
+#a .btn.w{background:#fff;color:var(--g);border-color:#fff}
+#a .stats{position:absolute;right:64px;bottom:96px;z-index:2;display:flex;gap:48px;font-size:14px;opacity:.9}
+#a .stats b{display:block;font-size:34px;font-weight:400;letter-spacing:-.03em}
+
+/* B: architectural drawing */
+#b{background:#fff}
+#b .in{position:absolute;left:64px;top:132px;max-width:640px}
+#b h1{font-size:64px}
+#b p{margin:26px 0 0;font-size:18px;color:var(--s);max-width:28rem}
+#b .cta{display:flex;gap:12px;margin-top:32px}
+#b .btn.d{background:var(--g);color:#fff;border-color:var(--g)}
+#b svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:380px}
+#b .cap{position:absolute;right:64px;top:440px;text-align:right;font-size:14px;color:var(--s)}
+#b .cap b{display:block;color:var(--g);font-weight:500}
+
+/* C: brand colour field */
+#c{display:grid;grid-template-columns:1.05fr 1fr}
+#c .red{background:var(--r);color:#fff;position:relative;padding:0 64px}
+#c .bar{color:#fff}
+#c .bar .rgt a{color:var(--g)}
+#c .in{position:absolute;left:64px;right:56px;bottom:96px}
+#c h1{font-size:80px}
+#c p{margin:28px 0 0;font-size:18px;max-width:29rem;opacity:.92}
+#c .cta{display:flex;gap:12px;margin-top:34px}
+#c .btn.w{background:#fff;color:var(--r);border-color:#fff}
+#c .pic{position:relative}
+#c .pic img{width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+#c .tag{position:absolute;left:0;bottom:0;background:#fff;padding:18px 24px;font-size:14px;color:var(--s)}
+#c .tag b{display:block;color:var(--g);font-weight:500}
+.label{position:absolute;right:16px;bottom:12px;z-index:9;background:#000;color:#fff;font-size:13px;padding:4px 10px}
+</style>
+</head>
+<body>
+
+<section id="a">
+  <img src="../images/jardin-residence.jpg" alt="">
+  <div class="bar"><span class="logo"><i>SD</i>Engineering &amp; Construction</span><a>Бидний тухай</a><a>Үйлчилгээ</a><a>Төслүүд</a><a>Хамтрагчид</a><a>Холбоо барих</a><a class="on">МН</a><a>EN</a></div>
+  <div class="in">
+    <h1>Барилгын төслийг захиалагчийн талаас удирдана.</h1>
+    <p>Барилгын төслийн менежмент, зөвлөх үйлчилгээ. 2016 оноос Шунхлай группийн бүрэлдэхүүнд.</p>
+    <div class="cta"><a class="btn w">Холбоо барих</a><a class="btn">Төслүүдийг үзэх</a></div>
+  </div>
+  <div class="stats"><span><b>2016</b>Байгуулагдсан</span><span><b>2,600</b>Мөсөн өргөөний суудал</span><span><b>4</b>IPA шагнал, үнэлгээ</span></div>
+</section>
+
+<section id="b">
+  <div class="bar"><span class="logo"><i>SD</i>Engineering &amp; Construction</span><a>Бидний тухай</a><a>Үйлчилгээ</a><a>Төслүүд</a><a>Хамтрагчид</a><a>Холбоо барих</a><a class="on">МН</a><a>EN</a></div>
+  <div class="in">
+    <h1>Барилгын төслийг захиалагчийн талаас удирдана.</h1>
+    <p>Барилгын төслийн менежмент, зөвлөх үйлчилгээ. 2016 оноос Шунхлай группийн бүрэлдэхүүнд.</p>
+    <div class="cta"><a class="btn d">Холбоо барих</a><a class="btn">Төслүүдийг үзэх</a></div>
+  </div>
+  <div class="cap"><b>Мөсөн өргөө спорт ордон</b>Фасадын зураг, 2,600 суудал</div>
+  <svg viewBox="0 10 1440 440" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#1D2024" stroke-width="1.2" aria-hidden="true">
+    <!-- ground -->
+    <line x1="0" y1="440" x2="1440" y2="440" stroke-width="1.5"/>
+    <!-- hall -->
+    <rect x="300" y="90" width="430" height="350"/>
+    <g stroke="#C9CDD1" stroke-width=".8">
+      <line x1="300" y1="110" x2="730" y2="110"/><line x1="300" y1="130" x2="730" y2="130"/><line x1="300" y1="150" x2="730" y2="150"/><line x1="300" y1="170" x2="730" y2="170"/><line x1="300" y1="190" x2="730" y2="190"/><line x1="300" y1="210" x2="730" y2="210"/><line x1="300" y1="230" x2="730" y2="230"/><line x1="300" y1="250" x2="730" y2="250"/><line x1="300" y1="270" x2="730" y2="270"/><line x1="300" y1="290" x2="730" y2="290"/><line x1="300" y1="310" x2="730" y2="310"/><line x1="300" y1="330" x2="730" y2="330"/><line x1="300" y1="350" x2="730" y2="350"/><line x1="300" y1="370" x2="730" y2="370"/><line x1="300" y1="390" x2="730" y2="390"/><line x1="300" y1="410" x2="730" y2="410"/>
+    </g>
+    <rect x="400" y="140" width="16" height="270" fill="#fff"/><rect x="520" y="140" width="16" height="270" fill="#fff"/><rect x="690" y="140" width="16" height="270" fill="#fff"/>
+    <!-- stair tower -->
+    <rect x="730" y="60" width="78" height="380"/>
+    <path d="M730 100h78M730 140h78M730 180h78M730 220h78M730 260h78M730 300h78M730 340h78M730 380h78M730 420h78" stroke="#9AA1A8"/>
+    <path d="M734 100l70 40M804 140l-70 40M734 180l70 40M804 220l-70 40M734 260l70 40M804 300l-70 40M734 340l70 40M804 380l-70 40"/>
+    <!-- red entrance block -->
+    <g stroke="#D7191F" stroke-width="1.4">
+      <rect x="808" y="250" width="520" height="190"/>
+      <rect x="880" y="270" width="210" height="130"/>
+      <path d="M915 270v130M950 270v130M985 270v130M1020 270v130M1055 270v130M880 313h210M880 356h210"/>
+      <path d="M1110 276h200v22h-200zM1135 276v22M1160 276v22M1185 276v22M1210 276v22M1235 276v22M1260 276v22M1285 276v22"/>
+      <path d="M1090 352l260 0"/>
+    </g>
+    <path d="M1120 440v-70h70v70M1155 370v70M1210 440v-70h70v70M1245 370v70" stroke="#5E646B"/>
+    <!-- trees -->
+    <g stroke="#9AA1A8"><circle cx="210" cy="360" r="42"/><line x1="210" y1="402" x2="210" y2="440"/><circle cx="1380" cy="378" r="30"/><line x1="1380" y1="408" x2="1380" y2="440"/><circle cx="120" cy="385" r="26"/><line x1="120" y1="411" x2="120" y2="440"/></g>
+    <!-- dimension line -->
+    <g stroke="#5E646B" stroke-width=".9"><line x1="300" y1="30" x2="1328" y2="30"/><line x1="300" y1="22" x2="300" y2="38"/><line x1="1328" y1="22" x2="1328" y2="38"/><line x1="808" y1="24" x2="808" y2="36"/></g>
+  </svg>
+</section>
+
+<section id="c">
+  <div class="red">
+    <div class="bar" style="right:auto;width:200%"><span class="logo"><i style="background:#fff;color:var(--r)">SD</i>Engineering &amp; Construction</span></div>
+    <div class="in">
+      <h1>Барилгын төслийг захиалагчийн талаас удирдана.</h1>
+      <p>Барилгын төслийн менежмент, зөвлөх үйлчилгээ. 2016 оноос Шунхлай группийн бүрэлдэхүүнд.</p>
+      <div class="cta"><a class="btn w">Холбоо барих</a><a class="btn">Төслүүдийг үзэх</a></div>
+    </div>
+  </div>
+  <div class="pic">
+    <div class="bar" style="left:auto;right:0;color:#fff;gap:1.3rem;padding:0 40px"><a>Бидний тухай</a><a>Үйлчилгээ</a><a>Төслүүд</a><a>Хамтрагчид</a><a>Холбоо барих</a><a class="on">МН</a><a>EN</a></div>
+    <img src="../images/jardin-residence.jpg" alt="">
+    <div class="tag"><b>Jardin Residence</b>Улаанбаатар, 2015–2016. IPA-гийн 3 шагнал</div>
+  </div>
+</section>
+</body></html>

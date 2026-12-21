@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SD Engineering & Construction ХХК | Барилгын төслийн менежмент</title>
+<meta name="description" content="Барилгын төслийн менежмент, зөвлөх үйлчилгээ. Jardin Residence болон Мөсөн өргөө спорт ордны баг. 2016 оноос Шунхлай группийн бүрэлдэхүүнд.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23D7191F'/><text x='16' y='21' font-family='Arial' font-size='12' font-weight='700' fill='white' text-anchor='middle'>SD</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<style>
+:root{
+  --sc-canvas:#F6F7F7; --sc-surface:#FFFFFF; --sc-ink:#1A1D21; --sc-ink-soft:#585E65;
+  --sc-accent:#D7191F; --sc-accent-ink:#FFFFFF;
+  --sc-font-display:"Geist",system-ui,sans-serif; --sc-font-text:"Geist",system-ui,sans-serif;
+  --paper:#F6F7F7; --white:#FFFFFF; --stone:#ECEEEF; --hair:#D3D7DA; --hair-soft:#E3E6E8;
+  --line-detail:#9AA1A8; --red:#D7191F;
+  --head:64px; --gut:clamp(20px,4.4vw,64px); --max:1320px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--sc-ink);font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--sc-ink);color:#fff;padding:10px 14px;text-decoration:none}
+.skip:focus{top:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:60;height:var(--head);background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.scrolled{border-bottom-color:var(--hair)}
+.hd .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo b{display:grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;font-size:12px;font-weight:500;letter-spacing:.02em}
+.logo span{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.nav{display:flex;gap:28px}
+.nav a{font-size:14px;text-decoration:none;color:var(--sc-ink-soft);padding:8px 0;position:relative;transition:color .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--sc-ink)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--sc-ease-out)}
+.nav a[aria-current]::after{transform:scaleX(1)}
+.lang{display:flex;gap:2px}
+.lang button{font:inherit;font-size:13px;background:none;border:0;color:var(--sc-ink-soft);padding:8px 8px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed="true"]{color:var(--sc-ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.menu-btn i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--sc-ink);transition:transform .3s}
+.menu-btn i:first-child{top:17px}.menu-btn i:last-child{top:25px}
+.menu-btn[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:960px){
+  .menu-btn{display:block}
+  .nav{position:fixed;top:var(--head);left:0;right:0;flex-direction:column;gap:0;background:var(--paper);padding:8px var(--gut) 24px;border-bottom:1px solid var(--hair);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .nav a{font-size:18px;padding:14px 0;border-bottom:1px solid var(--hair-soft)}
+  .nav a::after{display:none}
+}
+
+/* ---------- folio (sheet index in the margin) ---------- */
+.folio{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;display:none}
+.folio ol{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.folio a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:11px;color:var(--sc-ink-soft);font-variant-numeric:tabular-nums;min-height:24px}
+.folio a .n{width:18px}
+.folio a .t{display:none;opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s;color:var(--sc-ink);white-space:nowrap;font-size:12px}
+.folio a[aria-current]{color:var(--red)}
+.folio a[aria-current] .t,.folio a:hover .t{opacity:1;transform:none}
+@media (min-width:1360px){.folio{display:flex}}
+@media (min-width:1560px){.folio a .t{display:inline}}
+
+/* ---------- title sheet ---------- */
+.sheet{position:relative;min-height:100svh;padding-top:var(--head);background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.sheet .grid-plane{position:absolute;inset:-10% 0 0;background-image:linear-gradient(var(--hair-soft) 1px,transparent 1px),linear-gradient(90deg,var(--hair-soft) 1px,transparent 1px);background-size:48px 48px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent);pointer-events:none}
+.frame{position:absolute;inset:calc(var(--head) + 14px) 14px 14px;border:1px solid var(--hair);pointer-events:none}
+.frame .z{position:absolute;font-size:10px;color:var(--line-detail);font-variant-numeric:tabular-nums}
+.frame .z.t{top:-1px;transform:translate(-50%,-100%);padding-bottom:2px}
+.frame .z.l{left:-1px;transform:translate(-100%,-50%);padding-right:4px}
+.sheet-top{position:relative;z-index:3;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:clamp(36px,6vh,72px);align-items:start}
+.sheet h1{grid-column:1/span 8;grid-row:1;margin:0;font-size:clamp(2.4rem,1.2rem + 3.2vw,4.25rem);font-weight:400;line-height:1.02;letter-spacing:-.035em;text-wrap:balance;max-width:19ch}
+.sheet .sub{grid-column:1/span 5;grid-row:2;margin:24px 0 0;color:var(--sc-ink-soft);font-size:1.0625rem;line-height:1.6;max-width:46ch}
+.links{grid-column:6/span 3;grid-row:2;align-self:end;display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.tlink{font-size:1rem;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--sc-ink);transition:border-color .2s,color .2s}
+.tlink:hover{color:var(--red);border-color:var(--red)}
+.tblock{grid-column:9/span 4;grid-row:1/span 2;align-self:end;margin:8px 0 0;border:1px solid var(--sc-ink);background:var(--white);font-size:13px}
+.tblock div{display:grid;grid-template-columns:44% 1fr;border-top:1px solid var(--hair)}
+.tblock div:first-child{border-top:0}
+.tblock dt,.tblock dd{margin:0;padding:10px 12px;line-height:1.35}
+.tblock dt{color:var(--sc-ink-soft);border-right:1px solid var(--hair)}
+.tblock dd{font-weight:500}
+.tblock .mark{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--sc-ink)}
+.tblock .mark b{display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:#fff;font-size:10px;font-weight:500}
+.drawing{position:relative;z-index:2;flex:1;display:flex;margin-top:clamp(8px,2vh,28px);padding-bottom:24px}
+.drawing svg{display:block;width:100%;height:clamp(260px,calc(100svh - 440px),600px)}
+.plane{will-change:transform}
+
+/* drawing strokes */
+svg .ln{fill:none;stroke:var(--sc-ink);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+svg .d-detail .ln{stroke:var(--line-detail);stroke-width:.6}
+svg .d-trees .ln{stroke:#B9BFC4;stroke-width:.7}
+svg .d-red .ln{stroke:var(--red);stroke-width:1.1}
+svg .d-red rect.ln,svg .d-red line.ln{stroke-width:.7}
+svg .ln.axis{stroke:#B9BFC4;stroke-width:.6;stroke-dasharray:6 4}
+svg .ln.bub,svg .ln.dim,svg .ln.lvl{stroke:var(--sc-ink-soft);stroke-width:.8}
+svg text{font-family:"Geist",system-ui,sans-serif;fill:var(--sc-ink-soft)}
+svg .bub-t{font-size:10px}
+svg .dim-t{font-size:10px;letter-spacing:.02em}
+.motion .sheet svg .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.05,.25,1)}
+.motion .sheet svg .ln.axis{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;transition:opacity 1s ease}
+.motion .sheet svg text{opacity:0;transition:opacity .8s ease}
+.motion .sheet.drawn svg .ln{stroke-dashoffset:0}
+.motion .sheet.drawn svg .ln.axis,.motion .sheet.drawn svg text{opacity:1}
+.motion .sheet .d-struct .ln{transition-delay:.15s}
+.motion .sheet .d-detail .ln{transition-duration:1.2s;transition-delay:.9s}
+.motion .sheet .d-red .ln{transition-delay:1.5s}
+.motion .sheet .d-trees .ln{transition-delay:1.9s}
+.motion .sheet .d-anno .ln,.motion .sheet .d-anno text{transition-delay:2.3s}
+.motion .sheet-top > *{opacity:0;transform:translateY(14px);transition:opacity .9s var(--sc-ease-out),transform .9s var(--sc-ease-out)}
+.motion .sheet.drawn .sheet-top > *{opacity:1;transform:none}
+.motion .sheet.drawn .sheet-top > :nth-child(2){transition-delay:.12s}
+.motion .sheet.drawn .sheet-top > :nth-child(3){transition-delay:.22s}
+.motion .sheet.drawn .sheet-top > :nth-child(4){transition-delay:.4s}
+
+/* ---------- chapters ---------- */
+.ch{padding-block:clamp(88px,12vw,168px)}
+.ch-white{background:var(--white)}
+.ch-stone{background:var(--stone)}
+.ch-paper{background:var(--paper)}
+.h2{margin:0;font-size:clamp(2rem,1.3rem + 2.4vw,3.4rem);font-weight:400;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:clamp(1.25rem,1rem + .8vw,1.75rem);line-height:1.4;letter-spacing:-.015em;font-weight:400;text-wrap:pretty;margin:0}
+.body{color:var(--sc-ink-soft);line-height:1.65;max-width:58ch;text-wrap:pretty;margin:0}
+.kicker{font-size:13px;color:var(--sc-ink-soft);margin:0 0 20px}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about .kicker{grid-column:1/-1}
+.about .h2{grid-column:1/span 8;max-width:20ch}
+.about .body{grid-column:1/span 6;margin-top:28px}
+.facts{grid-column:9/span 4;grid-row:2/span 2;margin:0;border-top:1px solid var(--sc-ink)}
+.facts div{padding:16px 0;border-bottom:1px solid var(--hair)}
+.facts dt{font-size:13px;color:var(--sc-ink-soft);margin-bottom:6px}
+.facts dd{margin:0;line-height:1.45}
+.facts .big{font-size:2.4rem;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+
+/* services */
+.svc-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.svc-head .h2{grid-column:1/span 7}
+.svc-head .body{grid-column:9/span 4}
+.stages{margin-top:64px;position:relative}
+.stages .bar{position:relative;height:1px;background:var(--hair);margin-top:13px}
+.stages .bar .red{position:absolute;left:0;right:0;top:-1px;height:2.5px;background:var(--red);transform-origin:left}
+.motion .stages .bar .red{transform:scaleX(0);transition:transform 2.2s cubic-bezier(.6,.05,.25,1) .3s}
+.motion .stages.sc-in .bar .red{transform:none}
+.stages .node{fill:var(--stone);stroke:var(--sc-ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.stages ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.stages li{font-size:15px;line-height:1.35;padding-right:12px}
+.stages li span{display:block;font-size:12px;color:var(--sc-ink-soft);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.stages .resp{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:13px;color:var(--sc-ink-soft)}
+.stages .resp i{width:28px;height:2px;background:var(--red)}
+.svc{margin-top:88px;border-top:1px solid var(--sc-ink)}
+.svc article{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--hair)}
+.svc h3{grid-column:1/span 4;margin:0;font-size:1.5rem;font-weight:400;letter-spacing:-.02em}
+.svc .d{grid-column:5/span 5;margin:0;color:var(--sc-ink-soft);line-height:1.6}
+.svc .more-btn{grid-column:11/span 2;justify-self:end;align-self:start}
+.svc .panel{grid-column:5/span 6}
+.more-btn{font:inherit;font-size:14px;font-weight:500;background:none;border:0;padding:10px 0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;color:var(--sc-ink);min-height:44px}
+.more-btn .pm{position:relative;width:12px;height:12px}
+.more-btn .pm::before,.more-btn .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--red);transition:transform .35s var(--sc-ease-out)}
+.more-btn .pm::after{transform:rotate(90deg)}
+.more-btn[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--sc-ease-out)}
+.panel.open{grid-template-rows:1fr}
+.panel > div{overflow:hidden}
+.panel ul{margin:0;padding:16px 0 4px;list-style:none}
+.panel li{padding:8px 0 8px 22px;position:relative;line-height:1.5}
+.panel li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:1px;background:var(--red)}
+.panel p{margin:0;padding:14px 0 4px;line-height:1.65;color:var(--sc-ink-soft);max-width:60ch}
+
+/* projects: the peak */
+.peak .stage-in{height:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;max-width:var(--max);margin-inline:auto;padding:calc(var(--head) + 24px) var(--gut) 32px;box-sizing:border-box}
+.peak figure{grid-column:1/span 9;margin:0}
+.peak svg{display:block;width:100%;height:auto;max-height:calc(100svh - var(--head) - 140px)}
+.peak figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:13px;color:var(--sc-ink-soft)}
+.peak .side{grid-column:10/span 3}
+.peak .side .kicker{margin-bottom:16px}
+.peak h2{font-size:clamp(1.8rem,1.2rem + 1.6vw,2.6rem)}
+.peak .side .line{margin:14px 0 0;color:var(--sc-ink-soft);line-height:1.55}
+.peak dl{margin:28px 0 0;border-top:1px solid var(--sc-ink)}
+.peak dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.peak dt{color:var(--sc-ink-soft)}
+.peak dd{margin:0;text-align:right;font-weight:500}
+.peak .seats{font-size:2.6rem;font-weight:400;letter-spacing:-.03em;line-height:1;margin-top:28px;font-variant-numeric:tabular-nums}
+.peak .seats-l{font-size:13px;color:var(--sc-ink-soft);margin-top:6px}
+.scan-l{font-size:11px;letter-spacing:.02em}
+.scan-l.a{fill:#fff}
+.peak .scanline{stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.peak .scanhead{fill:var(--red)}
+
+.after{padding-block:clamp(72px,9vw,128px) clamp(88px,12vw,168px)}
+.mu-more{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-bottom:clamp(72px,9vw,120px);border-bottom:1px solid var(--hair)}
+.mu-more .body{grid-column:1/span 7}
+.mu-more .more-btn{grid-column:10/span 3;justify-self:end;align-self:start}
+.mu-more .panel{grid-column:1/span 7}
+.plate{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(72px,9vw,120px);align-items:start}
+.plate figure{grid-column:1/span 7;margin:0}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:1070/708;object-fit:cover;background:var(--stone)}
+.plate figcaption{margin-top:12px;font-size:13px;color:var(--sc-ink-soft)}
+.plate .side{grid-column:9/span 4}
+.plate h3{margin:0;font-size:clamp(1.8rem,1.2rem + 1.6vw,2.6rem);font-weight:400;letter-spacing:-.03em;line-height:1.06}
+.plate .side > p{margin:14px 0 0;color:var(--sc-ink-soft);line-height:1.55}
+.plate dl{margin:28px 0 0;border-top:1px solid var(--sc-ink)}
+.plate dl div{padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.plate dt{color:var(--sc-ink-soft);margin-bottom:4px}
+.plate dd{margin:0;font-weight:500;line-height:1.45}
+.plate .awards{list-style:none;margin:0;padding:0}
+.plate .awards li{padding:3px 0}
+.plate .more-btn{margin-top:12px}
+
+/* partners */
+.pt-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.pt-head .h2{grid-column:1/span 6}
+.pt-head .body{grid-column:8/span 5;align-self:end}
+.pt{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sc-ink)}
+.pt li{padding:28px 24px 28px 0;border-right:1px solid var(--hair);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.pt li + li{padding-left:24px}
+.pt li:last-child{border-right:0}
+.pt .nm{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15}
+.pt .rl{font-size:13px;color:var(--sc-ink-soft);margin-top:24px}
+.pt a{text-decoration:none}
+.pt a:hover .nm{color:var(--red)}
+
+/* colophon */
+.colo{background:var(--paper);padding-block:clamp(88px,12vw,160px) 28px}
+.colo .h2{max-width:18ch}
+.colo .run{margin:28px 0 0;font-size:clamp(1.15rem,1rem + .5vw,1.4rem);line-height:1.55;max-width:44ch;color:var(--sc-ink-soft)}
+.colo .run a{color:var(--sc-ink);text-decoration:none;border-bottom:1px solid var(--red);white-space:nowrap}
+.colo .run a:hover{color:var(--red)}
+.tb{margin-top:72px;border:1px solid var(--sc-ink);background:var(--white);display:grid;grid-template-columns:1.2fr 1fr 1.4fr 1fr}
+.tb > div{padding:18px 20px;border-left:1px solid var(--hair);min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.tb > div:first-child{border-left:0}
+.tb .k{font-size:12px;color:var(--sc-ink-soft)}
+.tb .v{font-size:1.05rem;line-height:1.4}
+.tb .v a{text-decoration:none}
+.tb .v a:hover{color:var(--red)}
+.tb .row2{grid-column:1/-1;border-left:0;border-top:1px solid var(--sc-ink);flex-direction:row;align-items:center;justify-content:space-between;min-height:0;font-size:13px;color:var(--sc-ink-soft);flex-wrap:wrap}
+.tb .row2 .mk{display:flex;align-items:center;gap:10px;color:var(--sc-ink)}
+.tb .row2 .mk b{display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:#fff;font-size:10px;font-weight:500}
+.tb .row2 a{color:var(--sc-ink-soft)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px) and (min-width:861px){
+  .tblock{grid-column:8/span 5}
+  .sheet h1{grid-column:1/span 7}
+  .sheet .sub{grid-column:1/span 7}
+  .links{grid-column:1/span 7;grid-row:3}
+  .tblock{grid-row:1/span 3}
+}
+@media (max-width:860px){
+  .sheet-top{grid-template-columns:1fr;gap:0}
+  .sheet h1,.sheet .sub,.links,.tblock{grid-column:1/-1;grid-row:auto}
+  .sheet h1{font-size:clamp(2.1rem,8.6vw,3rem)}
+  .links{margin-top:24px}
+  .sheet h1,.sheet .sub,.links{grid-row:auto}
+  .tblock{margin-top:32px;order:5}
+  .drawing{order:4;margin-top:28px}
+  .drawing svg{height:auto}
+  .hd .wrap{gap:8px}
+  .logo span{font-size:13px;white-space:nowrap}
+  .lang button{padding:8px 6px}
+  .sheet{min-height:0;padding-bottom:20px}
+  .frame{display:none}
+  .about,.svc-head,.pt-head,.mu-more,.plate{grid-template-columns:1fr}
+  .about > *,.svc-head > *,.pt-head > *,.mu-more > *,.plate > *{grid-column:1/-1!important;grid-row:auto!important}
+  .facts{margin-top:40px}
+  .svc-head .body{margin-top:20px}
+  .stages ol{grid-template-columns:1fr;gap:0;margin-top:0}
+  .stages .bar{display:none}
+  .stages li{padding:14px 0 14px 24px;border-left:2px solid var(--red);position:relative}
+  .stages li::before{content:"";position:absolute;left:-6px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--stone);border:1px solid var(--sc-ink)}
+  .svc article{grid-template-columns:1fr;gap:10px}
+  .svc article > *{grid-column:1/-1!important;justify-self:start!important}
+  .peak .stage-in{grid-template-columns:1fr;align-content:center;gap:20px;padding-top:calc(var(--head) + 12px)}
+  .peak figure,.peak .side{grid-column:1/-1}
+  .peak .seats{margin-top:16px;font-size:2rem}
+  .peak dl{margin-top:16px}
+  .mu-more .more-btn{justify-self:start}
+  .plate .side{margin-top:28px}
+  .pt{grid-template-columns:1fr 1fr}
+  .pt li{min-height:120px;padding:20px 12px 20px 0}
+  .pt li + li{padding-left:12px}
+  .pt li:nth-child(2n){border-right:0}
+  .pt li:nth-child(3){padding-left:0}
+  .pt li:nth-child(n+3){border-top:1px solid var(--hair)}
+  .tb{grid-template-columns:1fr}
+  .tb > div{border-left:0;border-top:1px solid var(--hair);min-height:0}
+  .tb > div:first-child{border-top:0}
+}
+@media (max-width:600px){.tblock{display:none}}
+@media (max-width:860px) and (max-height:760px){.peak .side .line,.peak .side .kicker{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Үндсэн агуулга руу шилжих</a>
+<span data-sc-progress></span>
+
+<header class="hd" id="header">
+  <div class="wrap">
+    <a class="logo" id="logo" href="#top" aria-label="SD Engineering & Construction ХХК, нүүр хуудас"><b aria-hidden="true">SD</b><span>Engineering & Construction</span></a>
+    <nav class="nav" id="nav" aria-label="Үндсэн цэс" data-i18n-aria="a.nav">
+      <a href="#about" data-i18n="nav.about">Бидний тухай</a>
+      <a href="#services" data-i18n="nav.services">Үйлчилгээ</a>
+      <a href="#projects" data-i18n="nav.projects">Төслүүд</a>
+      <a href="#partners" data-i18n="nav.partners">Хамтрагчид</a>
+      <a href="#contact" data-i18n="nav.contact">Холбоо барих</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Хэл" data-i18n-aria="a.lang">
+      <button type="button" data-lang="mn" aria-pressed="true">МН</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="vh" data-i18n="menu">Цэс</span><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="folio" aria-label="Хэсгүүд" data-i18n-aria="a.dots"><ol>
+  <li><a href="#top"><span class="n">01</span><span class="t" data-i18n="nav.top">Нүүр</span></a></li>
+  <li><a href="#about"><span class="n">02</span><span class="t" data-i18n="nav.about">Бидний тухай</span></a></li>
+  <li><a href="#services"><span class="n">03</span><span class="t" data-i18n="nav.services">Үйлчилгээ</span></a></li>
+  <li><a href="#projects"><span class="n">04</span><span class="t" data-i18n="nav.projects">Төслүүд</span></a></li>
+  <li><a href="#partners"><span class="n">05</span><span class="t" data-i18n="nav.partners">Хамтрагчид</span></a></li>
+  <li><a href="#contact"><span class="n">06</span><span class="t" data-i18n="nav.contact">Холбоо барих</span></a></li>
+</ol></nav>
+
+<main id="main">
+<!-- TITLE SHEET -->
+<section class="sheet" id="top" aria-labelledby="h1">
+  <div class="grid-plane plane" data-depth="0.08" data-px="3" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true">
+    <span class="z t" style="left:12.5%">A</span><span class="z t" style="left:37.5%">B</span><span class="z t" style="left:62.5%">C</span><span class="z t" style="left:87.5%">D</span>
+  </div>
+  <div class="wrap sheet-top">
+    <h1 id="h1" data-i18n="hero.h">Барилгын төслийг захиалагчийн талаас удирдана.</h1>
+    <p class="sub" data-i18n="hero.sub">Барилгын төслийн менежмент, зөвлөх үйлчилгээ. 2016 оноос Шунхлай группийн бүрэлдэхүүнд.</p>
+    <div class="links"><a class="tlink" href="#contact" data-i18n="hero.cta1">Холбоо барих</a><a class="tlink" href="#projects" data-i18n="hero.cta2">Төслүүдийг үзэх</a></div>
+    <dl class="tblock">
+      <div><dt data-i18n="tb.project">Төсөл</dt><dd data-i18n="p1.name">Мөсөн өргөө спорт ордон</dd></div>
+      <div><dt data-i18n="k.client">Захиалагч</dt><dd data-i18n="p1.client">Стэпп Арена ХХК</dd></div>
+      <div><dt data-i18n="tb.pm">Төслийн удирдлага</dt><dd>SD Engineering & Construction</dd></div>
+      <div><dt data-i18n="tb.sheet">Хуудас</dt><dd data-i18n="tb.elev">Фасад</dd></div>
+    </dl>
+  </div>
+  <div class="wrap drawing">
+    <svg viewBox="0 106 1070 460" role="img" aria-labelledby="dtitle">
+      <title id="dtitle" data-i18n="d.title">Мөсөн өргөө спорт ордны фасадын шугаман зураг</title>
+      <g class="plane" data-depth="0.16" data-px="6">{{BODY}}</g>
+      <g class="plane" data-depth="0.3" data-px="12">{{ANNO}}</g>
+    </svg>
+  </div>
+</section>
+
+<!-- 02 ABOUT -->
+<section class="ch ch-white" id="about" data-sc-act="flow" aria-labelledby="about-h">
+  <div class="wrap about" data-sc-in data-sc-stagger="90">
+    <p class="kicker" data-i18n="nav.about">Бидний тухай</p>
+    <h2 class="h2" id="about-h" data-i18n="ab.h">Бид Jardin Residence хотхоныг өөрсдөө санхүүжүүлж барьсан.</h2>
+    <p class="body" data-i18n="ab.b">Тиймээс төсөл бүрийг хөрөнгө оруулагчийн нүдээр харж, зардал, хугацаа, эрсдэлийг захиалагчийн талаас удирддаг.</p>
+    <dl class="facts">
+      <div><dt data-i18n="ab.k1">Үүсгэн байгуулагдсан</dt><dd class="big">2016</dd></div>
+      <div><dt data-i18n="ab.k2">Групп</dt><dd data-i18n="ab.v2">Шунхлай групп</dd></div>
+      <div><dt data-i18n="ab.k4">Салбарын үүрэг</dt><dd data-i18n="ab.v4">Монголын барилгачдын үндэсний ассоциацийн удирдах зөвлөлийн гишүүн. Барилга, хот байгуулалтын яамны ажлын хэсгийн гишүүн.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 03 SERVICES -->
+<section class="ch ch-stone" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="svc-head" data-sc-in data-sc-stagger="90">
+      <h2 class="h2" id="svc-h" data-i18n="st.h">Төслийн эхнээс хүлээлгэн өгөх хүртэл.</h2>
+      <p class="body" data-i18n="st.b">Захиалагчийн өмнөөс төслийн бүх үе шатыг хариуцаж, гүйцэтгэгч, зураг төсөлчидтэй ажиллана.</p>
+    </div>
+    <div class="stages" data-sc-in>
+      <div class="bar" aria-hidden="true"><i class="red"></i></div>
+      <ol>
+        <li><span>01</span><b data-i18n="st.1" style="font-weight:400">Техник, эдийн засгийн үндэслэл</b></li>
+        <li><span>02</span><b data-i18n="st.2" style="font-weight:400">Зураг төсөл</b></li>
+        <li><span>03</span><b data-i18n="st.3" style="font-weight:400">Тендер, гэрээ</b></li>
+        <li><span>04</span><b data-i18n="st.4" style="font-weight:400">Барилгын ажил</b></li>
+        <li><span>05</span><b data-i18n="st.5" style="font-weight:400">Ашиглалтад хүлээлгэн өгөх</b></li>
+      </ol>
+      <p class="resp"><i aria-hidden="true"></i><span data-i18n="st.d">Улаан шугам: бидний хариуцах хүрээ</span></p>
+    </div>
+    <div class="svc">
+      <article>
+        <h3 data-i18n="s1.t">Төслийн менежмент</h3>
+        <p class="d" data-i18n="s1.d">Захиалагчийн өмнөөс хуваарь, төсөв, гүйцэтгэгч, чанарыг зураг төслөөс хүлээлгэн өгөх хүртэл удирдана.</p>
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="s1"><span class="t">Дэлгэрэнгүй</span><span class="pm" aria-hidden="true"></span></button>
+        <div class="panel" id="s1"><div><ul>
+          <li data-i18n="s1.b1">Хуваарь, төсвийн төлөвлөлт ба хяналт</li>
+          <li data-i18n="s1.b2">Гүйцэтгэгч сонгох, ажлыг уялдуулах</li>
+          <li data-i18n="s1.b3">Чанарын хяналт, ашиглалтад хүлээлгэн өгөх</li>
+        </ul></div></div>
+      </article>
+      <article>
+        <h3 data-i18n="s2.t">Зөвлөх үйлчилгээ</h3>
+        <p class="d" data-i18n="s2.d">Барилгын ажил эхлэхээс өмнө болон явцад хараат бус мэргэжлийн зөвлөгөө өгнө.</p>
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="s2"><span class="t">Дэлгэрэнгүй</span><span class="pm" aria-hidden="true"></span></button>
+        <div class="panel" id="s2"><div><ul>
+          <li data-i18n="s2.b1">Техник, эдийн засгийн үндэслэл</li>
+          <li data-i18n="s2.b2">Зураг төслийн хяналт</li>
+          <li data-i18n="s2.b3">Худалдан авалт, хууль эрх зүйн шаардлага</li>
+        </ul></div></div>
+      </article>
+      <article>
+        <h3 data-i18n="s3.t">Хөрөнгө оруулагчийн зөвлөгөө</h3>
+        <p class="d" data-i18n="s3.d">Өөрсдөө төсөл санхүүжүүлсэн туршлага дээрээ үндэслэн зардал, хугацаа, эрсдэлийг үнэлнэ.</p>
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="s3"><span class="t">Дэлгэрэнгүй</span><span class="pm" aria-hidden="true"></span></button>
+        <div class="panel" id="s3"><div><ul>
+          <li data-i18n="s3.b1">Зардал, хугацаа, эрсдэлийн үнэлгээ</li>
+          <li data-i18n="s3.b2">Хөрөнгө оруулалтын шийдвэрийг дэмжих</li>
+        </ul></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PROJECTS: THE PEAK -->
+<div id="projects">
+<section class="peak ch-paper" data-sc-act="pin" data-sc-span="2.6" aria-labelledby="mu-h">
+  <div data-sc-stage>
+    <div class="stage-in">
+      <figure>
+        <svg id="build" viewBox="10 120 1050 440" role="img" aria-labelledby="btitle">
+          <title id="btitle" data-i18n="d.title2">Мөсөн өргөө спорт ордон: фасадын зураг ба дүрслэл</title>
+          <defs>
+            <clipPath id="cl-photo"><rect id="r-photo" x="10" y="110" width="0" height="460"/></clipPath>
+            <clipPath id="cl-draw"><rect id="r-draw" x="10" y="110" width="1060" height="460"/></clipPath>
+          </defs>
+          <image href="assets/mu-2x.webp" x="0" y="0" width="1070" height="630" clip-path="url(#cl-photo)" preserveAspectRatio="none"/>
+          <g clip-path="url(#cl-draw)">{{BODY}}</g>
+          <g id="scan">
+            <line class="scanline" x1="0" y1="128" x2="0" y2="560"/>
+            <rect class="scanhead" x="-4" y="120" width="8" height="8"/>
+          </g>
+        </svg>
+        <figcaption><span data-i18n="mu.cap">Фасадын зураг ба дүрслэл</span><span data-i18n="mu.cap2">Гүйлгэх тусам зураг барилга болно</span></figcaption>
+      </figure>
+      <div class="side">
+        <p class="kicker" data-i18n="nav.projects">Төслүүд</p>
+        <h2 class="h2" id="mu-h" data-i18n="p1.name">Мөсөн өргөө спорт ордон</h2>
+        <p class="line" data-i18n="p1.line">Олимпын стандартын спорт ордон</p>
+        <p class="seats" data-sc-count="0 2,600" data-sc-count-at="0.14 0.8">2,600</p>
+        <p class="seats-l" data-i18n="p1.cap">суудал</p>
+        <dl>
+          <div><dt data-i18n="k.client">Захиалагч</dt><dd data-i18n="p1.client">Стэпп Арена ХХК</dd></div>
+          <div><dt data-i18n="k.award">Шагнал</dt><dd>IPA 2020–2021</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="after ch-paper" aria-label="Jardin Residence">
+  <div class="wrap">
+    <div class="mu-more" data-sc-in data-sc-stagger="80">
+      <p class="body" data-i18n="p1.short">Мөсөн өргөө бол манай багийн удирдсан, олон улсын шагнал хүртсэн хоёр төслийн нэг.</p>
+      <button class="more-btn" type="button" aria-expanded="false" aria-controls="p1-more"><span class="t">Дэлгэрэнгүй</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="panel" id="p1-more"><div><p data-i18n="p1.long">Стэпп Арена ХХК-ийн захиалгаар баригдсан, 2,600 суудалтай, олимпын стандартын спорт ордон. Төсөл 2020–2021 оны International Property Awards-д шалгарсан.</p></div></div>
+    </div>
+    <div class="plate">
+      <figure data-sc-in>
+        <img src="assets/jr-2x.webp" width="2140" height="1416" loading="lazy" alt="Jardin Residence хотхоны орох хаалга ба орон сууцны барилгууд үдшийн гэрэлд" data-i18n-alt="p2.alt">
+        <figcaption data-i18n="p2.cap">Jardin Residence, Улаанбаатар</figcaption>
+      </figure>
+      <div class="side" data-sc-in data-sc-stagger="80">
+        <h3>Jardin Residence</h3>
+        <p data-i18n="p2.line">Тансаг зэрэглэлийн орон сууцны хотхон</p>
+        <dl>
+          <div><dt data-i18n="k.built">Баригдсан</dt><dd>2015–2016</dd></div>
+          <div><dt data-i18n="k.role">Бидний үүрэг</dt><dd data-i18n="p2.role">Санхүүжүүлж, барьсан</dd></div>
+          <div><dt data-i18n="k.award">Шагнал</dt><dd><ul class="awards">
+            <li>IPA Asia-Pacific: Best Apartment</li>
+            <li data-i18n="p2.aw2">5 Star Best Apartment, Монгол</li>
+            <li data-i18n="p2.aw3">Highly Recommended Residential Development, Монгол</li>
+          </ul></dd></div>
+        </dl>
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="p2-more"><span class="t">Дэлгэрэнгүй</span><span class="pm" aria-hidden="true"></span></button>
+        <div class="panel" id="p2-more"><div><p data-i18n="p2.long">Манай баг 2015–2016 онд бүрэн санхүүжүүлж барьсан тансаг зэрэглэлийн орон сууцны хотхон. Энэ туршлага бидний захиалагчдад өгдөг зөвлөгөөний үндэс болдог.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 05 PARTNERS -->
+<section class="ch ch-white" id="partners" aria-labelledby="pt-h">
+  <div class="wrap">
+    <div class="pt-head" data-sc-in data-sc-stagger="90">
+      <h2 class="h2" id="pt-h" data-i18n="pt.h">Хамтрагчид</h2>
+      <p class="body" data-i18n="pt.b">Бид Шунхлай группийн бүрэлдэхүүнд багтдаг бөгөөд захиалагч, хамтрагч байгууллагуудтайгаа урт хугацаанд ажилладаг.</p>
+    </div>
+    <ul class="pt" data-sc-in data-sc-stagger="80">
+      <li><a href="https://www.sg.mn/en/" target="_blank" rel="noopener"><span class="nm" data-i18n="pt.sg">Шунхлай групп</span></a><span class="rl" data-i18n="pt.group">Групп</span></li>
+      <li><span class="nm" data-i18n="pt.steppe">Стэпп Арена</span><span class="rl" data-i18n="pt.client">Захиалагч</span></li>
+      <li><span class="nm">APU</span><span class="rl" data-i18n="pt.partner">Хамтрагч</span></li>
+      <li><span class="nm">GSD</span><span class="rl" data-i18n="pt.partner">Хамтрагч</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 06 COLOPHON / CONTACT -->
+<section class="colo" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div data-sc-in data-sc-stagger="90">
+      <h2 class="h2" id="ct-h" data-i18n="ct.h">Төслөө хамтдаа эхлүүлье.</h2>
+      <p class="run"><span data-i18n="ct.r1">Утсаар</span> <a href="tel:+97670072020">+976 7007 2020</a> <span data-i18n="ct.r2">залгах, эсвэл</span> <a href="mailto:office@sdec.mn">office@sdec.mn</a> <span data-i18n="ct.r3">хаягаар бичээрэй. Уулзалт товлож, төслийг тань хамтдаа авч үзье.</span></p>
+    </div>
+    <div class="tb">
+      <div><span class="k" data-i18n="ct.phone">Утас</span><span class="v"><a href="tel:+97670072020">+976 7007 2020</a></span></div>
+      <div><span class="k" data-i18n="ct.email">И-мэйл</span><span class="v"><a href="mailto:office@sdec.mn">office@sdec.mn</a></span></div>
+      <div><span class="k" data-i18n="ct.addr.k">Хаяг</span><span class="v"><a href="https://www.google.com/maps/search/?api=1&query=Khan-Uul+Tower+Ulaanbaatar" target="_blank" rel="noopener" data-i18n="ct.addr">Улаанбаатар хот, Хан-Уул дүүрэг, 20-р хороо, Хан-Уул тауэр, 601 тоот</a></span></div>
+      <div><span class="k" data-i18n="ct.web">Сошиал</span><span class="v"><a href="https://www.facebook.com/sdecmn/" target="_blank" rel="noopener">Facebook</a></span></div>
+      <div class="row2"><span class="mk"><b aria-hidden="true">SD</b><span>SD Engineering & Construction <span data-i18n="f.llc">ХХК</span></span></span><span>© <span id="year">2026</span> <a href="https://www.sg.mn/en/" target="_blank" rel="noopener" data-i18n="f.sg">Шунхлай групп</a></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = {
+    "meta.title":"SD Engineering & Construction LLC | Construction project management",
+    "meta.desc":"Construction project management and consulting in Ulaanbaatar. The team behind Jardin Residence and the Musun Urguu sports hall. Part of Shunkhlai Holding since 2016.",
+    "skip":"Skip to content","menu":"Menu","more":"Read more","less":"Show less",
+    "a.nav":"Main","a.lang":"Language","a.dots":"Sections","a.logo":"SD Engineering & Construction LLC, home",
+    "nav.top":"Cover","nav.about":"About","nav.services":"Services","nav.projects":"Projects","nav.partners":"Partners","nav.contact":"Contact",
+    "hero.h":"We manage construction projects from the owner’s side.",
+    "hero.sub":"Construction project management and consulting. Part of Shunkhlai Holding since 2016.",
+    "hero.cta1":"Contact us","hero.cta2":"See our projects",
+    "tb.project":"Project","tb.pm":"Project management","tb.sheet":"Sheet","tb.elev":"Elevation",
+    "d.title":"Line drawing of the Musun Urguu sports hall elevation","d.title2":"Musun Urguu sports hall: elevation drawing and rendering",
+    "d.hall":"Sports hall","d.stair":"Stair","d.entry":"Entrance block","d.wing":"Service wing",
+    "ab.h":"We funded and built Jardin Residence ourselves.",
+    "ab.b":"So we look at every project the way an investor does, and manage cost, time and risk from the owner’s side.",
+    "ab.k1":"Founded","ab.k2":"Group","ab.v2":"Shunkhlai Holding","ab.k4":"Industry roles",
+    "ab.v4":"Board member of the Mongolian National Construction Association. Member of the Ministry of Construction and Urban Development’s working group.",
+    "st.h":"From the first study to handover.",
+    "st.b":"We take responsibility for every stage on the owner’s behalf and work with the contractors and designers.",
+    "st.1":"Feasibility study","st.2":"Design","st.3":"Tender and contracts","st.4":"Construction","st.5":"Handover into use",
+    "st.d":"Red line: what we are responsible for",
+    "s1.t":"Project management","s1.d":"We run schedule, budget, contractors and quality on the owner’s behalf, from design to handover.",
+    "s1.b1":"Schedule and budget planning and control","s1.b2":"Selecting contractors and coordinating their work","s1.b3":"Quality control and handover into use",
+    "s2.t":"Consulting","s2.d":"Independent professional advice before and during construction.",
+    "s2.b1":"Feasibility studies","s2.b2":"Design review","s2.b3":"Procurement and regulatory requirements",
+    "s3.t":"Investor advice","s3.d":"Drawing on our own experience of funding a development, we assess cost, time and risk.",
+    "s3.b1":"Cost, schedule and risk assessment","s3.b2":"Support for investment decisions",
+    "p1.name":"Musun Urguu sports hall","p1.line":"A sports hall built to Olympic standards","p1.client":"Steppe Arena LLC","p1.cap":"seats",
+    "mu.cap":"Elevation drawing and rendering","mu.cap2":"Scroll and the drawing becomes the building",
+    "p1.short":"Musun Urguu is one of two projects our team led that won international awards.",
+    "p1.long":"A 2,600-seat sports hall built to Olympic standards for our client, Steppe Arena LLC. The project was recognised in the 2020–2021 International Property Awards.",
+    "p2.alt":"Gated entrance to Jardin Residence at dusk, with apartment buildings behind","p2.cap":"Jardin Residence, Ulaanbaatar",
+    "p2.line":"A luxury residential development","p2.role":"Funded and built",
+    "p2.aw2":"5 Star Best Apartment, Mongolia","p2.aw3":"Highly Recommended Residential Development, Mongolia",
+    "p2.long":"A luxury residential development that our team fully funded and built in 2015–2016. That experience is the basis of the advice we give our clients.",
+    "k.client":"Client","k.award":"Awards","k.built":"Built","k.role":"Our role",
+    "pt.h":"Partners","pt.b":"We are part of Shunkhlai Holding and work with our clients and partners over the long term.",
+    "pt.sg":"Shunkhlai Holding","pt.steppe":"Steppe Arena","pt.group":"Group","pt.client":"Client","pt.partner":"Partner",
+    "ct.h":"Let’s start your project together.",
+    "ct.r1":"Call us on","ct.r2":"or email","ct.r3":"and we’ll set up a meeting to go through your project together.",
+    "ct.phone":"Phone","ct.email":"Email","ct.addr.k":"Address","ct.web":"Social",
+    "ct.addr":"Khan-Uul Tower, office 601, 20th khoroo, Khan-Uul district, Ulaanbaatar, Mongolia",
+    "f.llc":"LLC","f.sg":"Shunkhlai Holding"
+  };
+  var root=document.documentElement, meta=document.querySelector('meta[name="description"]'), logo=document.getElementById('logo');
+  var MN={"meta.title":document.title,"meta.desc":meta.content,"more":"Дэлгэрэнгүй","less":"Хураах","a.logo":logo.getAttribute('aria-label')};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){if(!(el.dataset.i18n in MN))MN[el.dataset.i18n]=el.textContent;});
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){MN[el.dataset.i18nAlt]=el.alt;});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){MN[el.dataset.i18nAria]=el.getAttribute('aria-label');});
+  var lang='mn';
+  function t(k){var d=lang==='en'?EN:MN;return d[k]!=null?d[k]:MN[k];}
+  function label(b){b.querySelector('.t').textContent=t(b.getAttribute('aria-expanded')==='true'?'less':'more');}
+  function apply(l){
+    lang=l==='en'?'en':'mn'; root.lang=lang;
+    document.title=t('meta.title'); meta.content=t('meta.desc');
+    document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n);});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){el.alt=t(el.dataset.i18nAlt);});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',t(el.dataset.i18nAria));});
+    logo.setAttribute('aria-label',t('a.logo'));
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
+    document.querySelectorAll('.more-btn').forEach(label);
+    try{localStorage.setItem('sd-lang',lang);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang);});});
+  document.querySelectorAll('.more-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',String(open));
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open',open);
+      label(b);
+    });
+  });
+  var nav=document.getElementById('nav'), menu=document.querySelector('.menu-btn');
+  function setMenu(o){menu.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o);}
+  menu.addEventListener('click',function(){setMenu(menu.getAttribute('aria-expanded')!=='true');});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus();}});
+
+  /* hero depth: planes move at different rates on scroll and pointer */
+  var sheet=document.querySelector('.sheet'), planes=[].slice.call(document.querySelectorAll('.sheet .plane'));
+  var mx=0,my=0,cx=0,cy=0, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(fine&&!reduce) sheet.addEventListener('pointermove',function(e){var r=sheet.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+
+  /* the signature: drawing becomes building */
+  var peak=document.querySelector('.peak'), rP=document.getElementById('r-photo'), rD=document.getElementById('r-draw'), scan=document.getElementById('scan');
+  var X0=10, W=1060, lastT=-1;
+  function setScan(tt){
+    if(Math.abs(tt-lastT)<0.0005) return; lastT=tt;
+    var x=X0+W*tt;
+    rP.setAttribute('width',(x-X0).toFixed(2));
+    rD.setAttribute('x',x.toFixed(2)); rD.setAttribute('width',(X0+W-x).toFixed(2));
+    scan.setAttribute('transform','translate('+x.toFixed(2)+',0)');
+    scan.style.opacity = (tt<=0.001||tt>=0.999)?0:1;
+  }
+  function ease(x){x=Math.min(1,Math.max(0,x));return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+
+  var header=document.getElementById('header');
+  var ids=['top','about','services','projects','partners','contact'];
+  var secs=ids.map(function(id){return document.getElementById(id);});
+  var links=[].slice.call(document.querySelectorAll('.nav a,.folio a'));
+  function frame(){
+    var y=scrollY, vh=innerHeight;
+    if(!reduce && y<vh*1.2){
+      cx+=(mx-cx)*.08; cy+=(my-cy)*.08;
+      planes.forEach(function(p){var d=+p.dataset.depth, px=+p.dataset.px;
+        p.style.transform='translate3d('+(cx*px).toFixed(2)+'px,'+(-y*d+cy*px).toFixed(2)+'px,0)';});
+    }
+    if(reduce){ setScan(0.5); }
+    else{
+      var p=parseFloat(peak.style.getPropertyValue('--sc-p'));
+      if(isNaN(p)){var r=peak.getBoundingClientRect();p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));}
+      setScan(ease((p-0.12)/0.7));
+    }
+    var probe=vh*.4, cur='top';
+    secs.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<=probe&&r.bottom>probe) cur=s.id;});
+    if(y>=document.documentElement.scrollHeight-vh-2) cur='contact';
+    links.forEach(function(a){ if(a.getAttribute('href')==='#'+cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    header.classList.toggle('scrolled',y>8);
+    requestAnimationFrame(frame);
+  }
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  try{saved=localStorage.getItem('sd-lang');}catch(e){}
+  apply(q||saved||'mn');
+  ScrollCraft.mount(document.body);
+  requestAnimationFrame(frame);
+  var go=function(){requestAnimationFrame(function(){sheet.classList.add('drawn');});};
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(go); else go();
+  setTimeout(go,1200);
+})();
+</script>
+</body>
+</html>
