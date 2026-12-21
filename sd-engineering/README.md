@@ -109,3 +109,11 @@ A fresh start aimed at a timeless, restrained corporate look: Swiss grid, one ty
 - **Motion:** one load sequence in the hero (headline rises, photo opens). Everything else moves only when clicked.
 - **Checks:** axe reports no violations at 1440, 1024 and 390px in both MN and EN. Header links land on their sections, and reduced motion is respected.
 - **Biggest upgrade still available:** more high-resolution photos from the client. Each photo here is about 1070px wide, and Jardin is used twice.
+
+
+## Two versions made with the scroll-craft skill
+
+- `drawing-set/index.html`: the page reads like an architect's drawing set. A line elevation of Musun Urguu (traced from the real rendering) draws itself on the cover. In Projects, scrolling moves a red scan line that turns the drawing into the rendering. Planning notes in `drawing-set/BRIEF.md`.
+- `owners-side/index.html`: two columns, the owner's side and SD's side. A red divider in the middle fills as you scroll through the five project stages, and at the end it slides away so the page becomes one column: "Нэг баг, таны талд." Planning notes in `owners-side/BRIEF.md`.
+
+Both keep: light theme, header links that jump to sections, MN/EN switch, Read more buttons, partners, no form, verified content only. Open `index.html` directly or serve the folder.
