@@ -90,3 +90,22 @@ A third direction: very little text, lots of white space and a real 3D centrepie
 - **Fonts:** Cormorant Garamond (display) and Onest (text). Both cover Mongolian Cyrillic.
 - **Accessibility:** with reduced motion the finished model is shown as a still. Without WebGL the hero falls back to the Musun Urguu photo. axe reports no violations at 1440px and 390px.
 - **Still to confirm:** the same open items as the other versions (logo file, APU/GSD, 2011 vs 2016 dates, Mongolian copy review).
+
+## Clean version (`clean/index.html`)
+
+A fresh start aimed at a timeless, restrained corporate look: Swiss grid, one typeface, real photography, no gimmicks.
+
+- **Type:** Geist only (300/400/500). It renders Mongolian Ө and Ү cleanly.
+- **Colour:** white and Stone #F3F4F4, Graphite #1D2024 text, Slate #5E646B secondary text, Rule #DFE1E3 lines, and SD Red #D7191F used only for the logo, the active-section marker and the "our responsibility" line in the stage diagram.
+- **Layout:** split hero (headline left, Jardin Residence photo right). Each section has its title on the left and content on the right.
+- **Sections:**
+  - About, with a short facts table
+  - Services, each with Read more
+  - The five project stages
+  - Two projects, each with facts and Read more
+  - Partners
+  - Contact
+  - No form
+- **Motion:** one load sequence in the hero (headline rises, photo opens). Everything else moves only when clicked.
+- **Checks:** axe reports no violations at 1440, 1024 and 390px in both MN and EN. Header links land on their sections, and reduced motion is respected.
+- **Biggest upgrade still available:** more high-resolution photos from the client. Each photo here is about 1070px wide, and Jardin is used twice.
